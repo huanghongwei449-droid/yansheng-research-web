@@ -950,10 +950,19 @@
   },
   "latest": {
     "premarket": "2026-12-09:premarket:c86f2cccc738a0556cac7e48d8dbaf7e5508e9d5eac607c9ee5e0408866aa979",
-    "close": "2026-12-09:close:0773333fb9f2555a2a61063364763ebc66c20e011c68772227a91437e180ae4a"
+    "close": "2026-12-09:close:0773333fb9f2555a2a61063364763ebc66c20e011c68772227a91437e180ae4a",
+    "signal": "2026-12-09:signal:edef32e5b5451f28a6dd81b9f1a9ecadbdbebc0425c76d80ad958beb5d4bb71f"
   },
   "currentReport": {
     "date": "2026-12-09",
     "session": "close"
+  },
+  "strategy": {
+    "date": "2026-12-09",
+    "state": "flat",
+    "page": "strategy.html",
+    "sha256": "edef32e5b5451f28a6dd81b9f1a9ecadbdbebc0425c76d80ad958beb5d4bb71f",
+    "picks": 0,
+    "blocked": 0
   }
 }
