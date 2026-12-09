@@ -40,7 +40,7 @@ table.opp-tbl tr:hover td{background:#efeade}
 .opp-more{margin:10px 0 0;font-size:13px}
 .opp-more summary{cursor:pointer;color:#5c5e52;padding:8px 0}
 .opp-note{font-size:12px;color:#77786c;line-height:1.8;margin:14px 0 0;border-top:1px dotted #cfcac0;padding-top:10px}
-@media(max-width:700px){.opp-strip{grid-template-columns:repeat(2,1fr)}.opp-strip>div{border-bottom:1px solid #ddd8cc}}
+@media(max-width:700px){html,body{min-width:0;overflow-x:hidden}.frame{display:block!important;grid-template-columns:none!important;padding:18px 14px!important;max-width:100%!important}aside{display:none}main{min-width:0;max-width:100%}main,.wrap,main.wide{min-width:0;max-width:100%;padding-left:12px;padding-right:12px}.opp{max-width:100%}.opp-strip{grid-template-columns:repeat(2,1fr)}.opp-strip>div{border-bottom:1px solid #ddd8cc}table.opp-tbl{min-width:0;font-size:12px}.opp-rules table.opp-tbl{min-width:0;font-size:11.5px}.opp-rules table.opp-tbl td:nth-child(1){width:14%}.opp-rules table.opp-tbl td:nth-child(2){width:auto}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.opp-lede{font-size:14px;line-height:1.85}}
 </style>
 <div class='opp'>
 <p class='opp-lede'><b>只做一件事：首板之后不追，等它调几天、再放量反包的那一下买。</b></p><p class='opp-lede'>第一波是涨停把人气打出来；接下来几天获利盘在跑，股价往下歇。等到某一天，成交额重新放出来、涨 2% 以上、收盘站回前一天最高之上，说明有人接着做——这一天收盘就是买点。也可以在盘中盯着：价格过前一天最高就买，不用等收盘。</p><p class='opp-lede'>卖点不写死：跌破买入价 -5% 走、收盘跌破 5 日线走、放量却涨不动也走；都不触发就拿着，最长 20 个交易日。这里记的是策略的模拟仓，不是谁的实盘。</p>
@@ -74,6 +74,8 @@ table.opp-tbl tr:hover td{background:#efeade}
 <h2>三、手里有的（模拟）　<span class='opp-count'>0 只</span></h2>
 <p class='opp-empty'>现在空仓。没有买点就不开仓。</p>
 </section>
+<section class='opp-sec'>
+<h2>四、已经走了的　<span class='opp-count'>0 条</span></h2>
 <p class='opp-note'>这是交易计划，不是推荐。数据口径：本地不复权日线，收盘后重算，盘中不更新。模拟仓按收盘价成交、双边成本 0.1% 计。</p>
 </div><style>
 .cx-wrap{max-width:900px;margin:34px 0 10px;border-top:1px solid #d8d3c8;padding-top:20px}
