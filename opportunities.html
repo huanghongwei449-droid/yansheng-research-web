@@ -3,6 +3,13 @@
 .opp-lede{font-size:16px;line-height:1.95;color:#33352c;margin:6px 0 14px}
 .opp-fresh{font-size:12px;color:#6f7065;letter-spacing:.3px;margin:0 0 18px}
 .opp-warn{font-size:13px;color:#5c5e52;background:#efece3;border-left:3px solid #8a8778;padding:10px 14px;margin:0 0 18px;line-height:1.8}
+.opp-rules{margin:0 0 26px;padding:18px 20px 6px;background:#f7f4ec;border:1px solid #ddd8cc}
+.opp-rules h2{font-size:17px;margin:0 0 8px;letter-spacing:.5px}
+.opp-rules table.opp-tbl{font-size:12.5px;min-width:0}
+.opp-rules table.opp-tbl th{background:#ece7dc}
+.opp-rules table.opp-tbl td{padding:9px 8px;vertical-align:top}
+.opp-rules table.opp-tbl td:nth-child(2){width:44%;line-height:1.7}
+.opp-rules table.opp-tbl td:nth-child(3){width:19%}
 .opp-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #252720;border-bottom:1px solid #cfcac0;margin:0 0 8px}
 .opp-strip>div{padding:14px 10px 12px;border-right:1px solid #ddd8cc}
 .opp-strip>div:last-child{border-right:0}
@@ -32,9 +39,15 @@ table.opp-tbl tr:hover td{background:#efeade}
 @media(max-width:700px){.opp-strip{grid-template-columns:repeat(2,1fr)}.opp-strip>div{border-bottom:1px solid #ddd8cc}}
 </style>
 <div class='opp'>
-<p class='opp-lede'><b>只做一件事：涨停之后不追，等它缩量回调、重新放量收阳的那一天买。</b></p><p class='opp-lede'>第一波把人气打出来，第二天、第三天是获利盘在跑；量缩下来、跌不动了，再放量收一根阳线，说明这一波调整结束、新一轮启动——这根阳线收盘就是买点。买点不出来就一直等，涨上去也不追。</p><p class='opp-lede'>买入价、止损、买多少股都给在表里；买了只看一件事：有没有跌破止损，或者满 3 个交易日该走。这里记的是策略的模拟仓，不是谁的实盘。</p>
+<p class='opp-lede'><b>只做一件事：涨停之后不追，等它缩量回调、重新放量收阳的那一天买。</b></p><p class='opp-lede'>第一波把人气打出来，第二天、第三天是获利盘在跑；量缩下来、跌不动了，再放量收一根阳线，说明这一波调整结束、新一轮启动——这根阳线收盘就是买点。买点不出来就一直等，涨上去也不追。</p><p class='opp-lede'>买入价、止损、止盈、买多少股都给在表里；买了只看三件事：收盘跌破止损就走、摸到止盈价当天走、持满规定天数（10cm 板 5 天，20cm 板 3 天）也走。这里记的是策略的模拟仓，不是谁的实盘。</p>
 <p class='opp-fresh'>价格截至 12-08 收盘　·　名单生成于 12-08 收盘后　·　本金按 200,000 元、单笔风险 1% 折算股数</p>
 <p class='opp-warn'>先说清楚：这个形态我按 2018 年以来的数据统计过 1,427 次，买入后拿 5 天平均 -0.1%，同期大盘 +0.5%，没跑赢。它选出的是会冲高、但多数会回吐的票（10 天内摸到 +10% 的只有四成），所以这页只做筛选和提醒，不承诺收益；真金白银要自己判断。</p>
+<div class='opp-rules'>
+<h2>规则卡：什么条件买、什么条件卖</h2>
+<p class='opp-sub'>买点三块板一个标准；卖点按涨跌幅板拆开——10cm 板一天只能涨 10%，回调浅、给的时间长；20cm 板一天能涨 20%，回吐也快，必须走得更早。</p>
+<div class='table-wrap'><table class='opp-tbl'><tr><th>板别</th><th>买入触发（收盘确认）</th><th>止损</th><th class='opp-num'>止盈</th><th class='opp-num'>时间止损</th><th class='opp-num'>历史：5 日平均 / 胜率</th></tr><tr><td>10cm<br><span class='opp-code'>主板</span></td><td class='opp-dim'>首板（涨停或大阳）后回调不超过 7 天、逐日缩量、不破首板开盘价×0.97；当天涨 2% 以上、收阳、量比前一天放大三成 → 收盘买</td><td class='opp-dim'>跌破回调段最低价×0.99</td><td class='opp-num'>摸到 +8%</td><td class='opp-num'>5 个交易日</td><td class='opp-num'>+0.50% / 44.1%</td></tr><tr><td>20cm<br><span class='opp-code'>创业板 / 科创板</span></td><td class='opp-dim'>同上</td><td class='opp-dim'>跌破回调段最低价×0.99</td><td class='opp-num'>摸到 +10%</td><td class='opp-num'>3 个交易日</td><td class='opp-num'>-1.10% / 35.8%</td></tr><tr><td>ST 5cm<br><span class='opp-code'>风险警示板</span></td><td class='opp-dim'>同上，仓位减半</td><td class='opp-dim'>跌破回调段最低价×0.99</td><td class='opp-num'>摸到 +5%</td><td class='opp-num'>3 个交易日</td><td class='opp-num'>样本太少，仅提示</td></tr></table></div>
+<p class='opp-note'>「摸到 +8%」指盘中最高价碰到就按当天的收盘价卖，不挂预埋单；止损和止盈同一天都触发时，按止损算。历史数字是这个板别 2018 年以来的实测，不是承诺。</p>
+</div>
 <div class='opp-strip'>
 <div><span>今天有买点</span><b class='opp-zero'>0</b><em>继续等</em></div>
 <div><span>还在等的</span><b>23</b><em>回调中，等放量收阳</em></div>
@@ -60,7 +73,7 @@ table.opp-tbl tr:hover td{background:#efeade}
 </section>
 <section class='opp-sec'>
 <h2>四、已经走了的　<span class='opp-count'>14 条</span></h2>
-<p class='opp-sub'>模拟仓的离场记录，只有两种：收盘跌破止损、或者持满 3 个交易日到期。</p>
+<p class='opp-sub'>模拟仓的离场记录，只有三种：收盘跌破止损、摸到止盈价、或者持满规定天数到期。</p>
 <div class='table-wrap'><table class='opp-tbl'><tr><th>股票</th><th class='opp-num'>买入日</th><th class='opp-num'>成本</th><th class='opp-num'>卖出价</th><th class='opp-num'>盈亏</th><th>原因</th><th class='opp-num'>卖出日</th></tr><tr><td><b>东方国信</b><span class='opp-code'><strong class="code">300166</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>11.370</td><td class='opp-num'>11.12</td><td class='opp-num'>-2.2%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>飞利信</b><span class='opp-code'><strong class="code">300287</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>4.500</td><td class='opp-num'>4.27</td><td class='opp-num'>-5.1%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>润和软件</b><span class='opp-code'><strong class="code">300339</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>42.000</td><td class='opp-num'>42.63</td><td class='opp-num'>+1.5%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>创意信息</b><span class='opp-code'><strong class="code">300366</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>6.990</td><td class='opp-num'>7.00</td><td class='opp-num'>+0.1%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>绿盟科技</b><span class='opp-code'><strong class="code">300369</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>13.970</td><td class='opp-num'>13.30</td><td class='opp-num'>-4.8%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>先进数通</b><span class='opp-code'><strong class="code">300541</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>11.460</td><td class='opp-num'>10.96</td><td class='opp-num'>-4.4%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>数字认证</b><span class='opp-code'><strong class="code">300579</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>26.410</td><td class='opp-num'>26.92</td><td class='opp-num'>+1.9%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>南凌科技</b><span class='opp-code'><strong class="code">300921</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>13.550</td><td class='opp-num'>13.28</td><td class='opp-num'>-2.0%</td><td>到期</td><td class='opp-num'>12-08</td></tr></table></div>
 <details class='opp-more'><summary>更早的 6 条（点开）</summary><div class='table-wrap'><table class='opp-tbl'><tr><th>股票</th><th class='opp-num'>买入日</th><th class='opp-num'>成本</th><th class='opp-num'>卖出价</th><th class='opp-num'>盈亏</th><th>原因</th><th class='opp-num'>卖出日</th></tr><tr><td><b>星华新材</b><span class='opp-code'><strong class="code">301077</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>21.810</td><td class='opp-num'>21.24</td><td class='opp-num'>-2.6%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>仁信新材</b><span class='opp-code'><strong class="code">301395</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>24.420</td><td class='opp-num'>25.77</td><td class='opp-num'>+5.5%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>安恒信息</b><span class='opp-code'><strong class="code">688023</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>47.990</td><td class='opp-num'>45.88</td><td class='opp-num'>-4.4%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>山石网科</b><span class='opp-code'><strong class="code">688030</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>19.280</td><td class='opp-num'>18.52</td><td class='opp-num'>-3.9%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>安博通</b><span class='opp-code'><strong class="code">688168</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>27.010</td><td class='opp-num'>26.99</td><td class='opp-num'>-0.1%</td><td>到期</td><td class='opp-num'>12-08</td></tr><tr><td><b>浩瀚深度</b><span class='opp-code'><strong class="code">688292</strong></span></td><td class='opp-num'>12-03</td><td class='opp-num'>16.860</td><td class='opp-num'>16.66</td><td class='opp-num'>-1.2%</td><td>到期</td><td class='opp-num'>12-08</td></tr></table></div></details>
 </section>
