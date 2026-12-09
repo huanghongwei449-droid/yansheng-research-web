@@ -797,16 +797,23 @@
       "identity": "正式版",
       "sha256": "c86f2cccc738a0556cac7e48d8dbaf7e5508e9d5eac607c9ee5e0408866aa979",
       "page": "report-2026-12-09-premarket-c86f2cccc738.html"
+    },
+    {
+      "date": "2026-12-09",
+      "session": "close",
+      "identity": "正式版",
+      "sha256": "0773333fb9f2555a2a61063364763ebc66c20e011c68772227a91437e180ae4a",
+      "page": "report-2026-12-09-close-0773333fb9f2.html"
     }
   ],
   "poolDate": "2026-12-09",
   "schema": "yansheng-publication-v2",
-  "release_id": "84b266b511578459796c6917",
+  "release_id": "866ca6a9103177d636fbb53a",
   "published_at": null,
-  "prepared_at": "2026-12-08T22:48:32.820281+00:00",
+  "prepared_at": "2026-12-09T07:31:34.469814+00:00",
   "bundle": {
-    "path": "release-84b266b511578459796c6917.json",
-    "sha256": "73b12d89f22db7ec6763e94f4b1f7c40e400bc61f9edb186a88ad3c31ac195c0"
+    "path": "release-866ca6a9103177d636fbb53a.json",
+    "sha256": "a291efdfbcedd34fdc8aad7f133ec1ee9bfab3517675a054119bba87838a21b6"
   },
   "companyDates": {
     "002080": "2026-12-09",
@@ -943,19 +950,10 @@
   },
   "latest": {
     "premarket": "2026-12-09:premarket:c86f2cccc738a0556cac7e48d8dbaf7e5508e9d5eac607c9ee5e0408866aa979",
-    "close": "2026-12-08:close:89eb75d78758f67dc73a793a470b9b047c4858743edf8c9853cfb5c7252862ef",
-    "signal": "2026-12-08:signal:b149975ca6d66fbaebb09abb5993d6b784b97c66a90a4af87bbee6e522d96d68"
+    "close": "2026-12-09:close:0773333fb9f2555a2a61063364763ebc66c20e011c68772227a91437e180ae4a"
   },
   "currentReport": {
     "date": "2026-12-09",
-    "session": "premarket"
-  },
-  "strategy": {
-    "date": "2026-12-08",
-    "state": "flat",
-    "page": "strategy.html",
-    "sha256": "b149975ca6d66fbaebb09abb5993d6b784b97c66a90a4af87bbee6e522d96d68",
-    "picks": 0,
-    "blocked": 0
+    "session": "close"
   }
 }
