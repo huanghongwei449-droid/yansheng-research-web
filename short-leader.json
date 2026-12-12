@@ -1,7 +1,7 @@
 {
  "schema": "yansheng-short-leader-v1",
- "generated_at": "2026-12-13 02:42:18",
- "data_cutoff": "2026-12-10",
+ "generated_at": "2026-12-13 02:49:01",
+ "data_cutoff": "2026-12-11",
  "params": {
   "n_sectors": 3,
   "per_sector": 15,
@@ -35,184 +35,145 @@
  },
  "watchlist": {
   "for_session": "下一交易日",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "sectors": [
    {
-    "sector": "通信",
-    "limit_ups": 5,
-    "first_boards": 3,
+    "sector": "轻工制造",
+    "limit_ups": 8,
+    "first_boards": 7,
     "strength": 4.8
    },
    {
-    "sector": "电子",
-    "limit_ups": 4,
+    "sector": "社会服务",
+    "limit_ups": 6,
     "first_boards": 4,
-    "strength": 0.9
+    "strength": 7.0
    },
    {
-    "sector": "机械设备",
-    "limit_ups": 4,
+    "sector": "农林牧渔",
+    "limit_ups": 5,
     "first_boards": 4,
-    "strength": 1.3
+    "strength": 4.5
    }
   ],
   "pool": [
    {
-    "code": "002123",
-    "name": "梦网科技",
-    "sector": "通信",
+    "code": "001221",
+    "name": "悍高集团",
+    "sector": "轻工制造",
     "first_board": true,
     "sealed": true,
-    "close": 8.13,
-    "up_limit": 8.13,
-    "amount20_yi": 1.51,
-    "reason": "通信涨停5家，首板，封住，20日均额1.5亿"
+    "close": 42.86,
+    "up_limit": 42.86,
+    "amount20_yi": 1.26,
+    "reason": "轻工制造涨停8家，首板，封住，20日均额1.3亿"
    },
    {
-    "code": "002104",
-    "name": "恒宝股份",
-    "sector": "通信",
+    "code": "600356",
+    "name": "恒丰纸业",
+    "sector": "轻工制造",
     "first_board": true,
     "sealed": true,
-    "close": 11.19,
-    "up_limit": 11.18,
-    "amount20_yi": 5.09,
-    "reason": "通信涨停5家，首板，封住，20日均额5.1亿"
+    "close": 12.22,
+    "up_limit": 12.22,
+    "amount20_yi": 1.36,
+    "reason": "轻工制造涨停8家，首板，封住，20日均额1.4亿"
    },
    {
-    "code": "002148",
-    "name": "北纬科技",
-    "sector": "通信",
-    "first_board": true,
-    "sealed": true,
-    "close": 8.87,
-    "up_limit": 8.87,
-    "amount20_yi": 15.55,
-    "reason": "通信涨停5家，首板，封住，20日均额15.6亿"
-   },
-   {
-    "code": "002467",
-    "name": "二六三",
-    "sector": "通信",
+    "code": "000978",
+    "name": "桂林旅游",
+    "sector": "社会服务",
     "first_board": false,
     "sealed": true,
-    "close": 5.58,
-    "up_limit": 5.58,
-    "amount20_yi": 2.34,
-    "reason": "通信涨停5家，连板，封住，20日均额2.3亿"
+    "close": 7.47,
+    "up_limit": 7.47,
+    "amount20_yi": 1.12,
+    "reason": "社会服务涨停6家，连板，封住，20日均额1.1亿"
    },
+   {
+    "code": "300313",
+    "name": "天山生物",
+    "sector": "农林牧渔",
+    "first_board": true,
+    "sealed": true,
+    "close": 11.4,
+    "up_limit": 11.4,
+    "amount20_yi": 1.01,
+    "reason": "农林牧渔涨停5家，首板，封住，20日均额1.0亿"
+   },
+   {
+    "code": "600467",
+    "name": "好当家",
+    "sector": "农林牧渔",
+    "first_board": true,
+    "sealed": true,
+    "close": 3.82,
+    "up_limit": 3.82,
+    "amount20_yi": 11.51,
+    "reason": "农林牧渔涨停5家，首板，封住，20日均额11.5亿"
+   },
+   {
+    "code": "600127",
+    "name": "金健米业",
+    "sector": "农林牧渔",
+    "first_board": true,
+    "sealed": true,
+    "close": 9.57,
+    "up_limit": 9.57,
+    "amount20_yi": 12.7,
+    "reason": "农林牧渔涨停5家，首板，封住，20日均额12.7亿"
+   },
+   {
+    "code": "002696",
+    "name": "百洋股份",
+    "sector": "农林牧渔",
+    "first_board": false,
+    "sealed": true,
+    "close": 7.77,
+    "up_limit": 7.77,
+    "amount20_yi": 4.4,
+    "reason": "农林牧渔涨停5家，连板，封住，20日均额4.4亿"
+   }
+  ]
+ },
+ "signal": {
+  "date": "2026-12-11",
+  "available": true,
+  "n_touch": 3,
+  "candidates": [
    {
     "code": "002017",
     "name": "东信和平",
     "sector": "通信",
-    "first_board": false,
-    "sealed": true,
-    "close": 15.8,
-    "up_limit": 15.8,
-    "amount20_yi": 3.46,
-    "reason": "通信涨停5家，连板，封住，20日均额3.5亿"
-   },
-   {
-    "code": "002199",
-    "name": "东晶电子",
-    "sector": "电子",
-    "first_board": true,
-    "sealed": true,
-    "close": 10.13,
-    "up_limit": 10.13,
-    "amount20_yi": 1.83,
-    "reason": "电子涨停4家，首板，封住，20日均额1.8亿"
-   },
-   {
-    "code": "603890",
-    "name": "春秋电子",
-    "sector": "电子",
-    "first_board": true,
-    "sealed": true,
-    "close": 11.83,
-    "up_limit": 11.82,
-    "amount20_yi": 1.93,
-    "reason": "电子涨停4家，首板，封住，20日均额1.9亿"
-   },
-   {
-    "code": "002579",
-    "name": "中京电子",
-    "sector": "电子",
-    "first_board": true,
-    "sealed": true,
-    "close": 16.82,
-    "up_limit": 16.82,
-    "amount20_yi": 24.76,
-    "reason": "电子涨停4家，首板，封住，20日均额24.8亿"
-   },
-   {
-    "code": "002248",
-    "name": "华东数控",
-    "sector": "机械设备",
-    "first_board": true,
-    "sealed": true,
-    "close": 10.2,
-    "up_limit": 10.2,
-    "amount20_yi": 2.36,
-    "reason": "机械设备涨停4家，首板，封住，20日均额2.4亿"
-   },
-   {
-    "code": "603662",
-    "name": "柯力传感",
-    "sector": "机械设备",
-    "first_board": true,
-    "sealed": true,
-    "close": 60.24,
-    "up_limit": 60.24,
-    "amount20_yi": 6.75,
-    "reason": "机械设备涨停4家，首板，封住，20日均额6.7亿"
+    "touch_time": "09:35",
+    "buy_px": 16.98,
+    "sealed": true
    },
    {
     "code": "002685",
     "name": "华东重机",
     "sector": "机械设备",
-    "first_board": true,
-    "sealed": true,
-    "close": 9.35,
-    "up_limit": 9.35,
-    "amount20_yi": 22.0,
-    "reason": "机械设备涨停4家，首板，封住，20日均额22.0亿"
+    "touch_time": "09:40",
+    "buy_px": 10.29,
+    "sealed": false
    },
    {
     "code": "000530",
     "name": "冰山冷热",
     "sector": "机械设备",
-    "first_board": true,
-    "sealed": true,
-    "close": 11.72,
-    "up_limit": 11.72,
-    "amount20_yi": 27.14,
-    "reason": "机械设备涨停4家，首板，封住，20日均额27.1亿"
-   }
-  ]
- },
- "signal": {
-  "date": "2026-12-10",
-  "available": true,
-  "n_touch": 1,
-  "candidates": [
-   {
-    "code": "002724",
-    "name": "海洋王",
-    "sector": "家用电器",
-    "touch_time": "09:45",
-    "buy_px": 11.48,
-    "sealed": false
+    "touch_time": "09:35",
+    "buy_px": 12.82,
+    "sealed": true
    }
   ],
   "chosen": {
-   "code": "002724",
-   "name": "海洋王",
-   "sector": "家用电器",
-   "touch_time": "09:45",
-   "buy_px": 11.48,
-   "sealed": false,
-   "up_limit": 11.48
+   "code": "000530",
+   "name": "冰山冷热",
+   "sector": "机械设备",
+   "touch_time": "09:35",
+   "buy_px": 12.82,
+   "sealed": true,
+   "up_limit": 12.89
   }
  },
  "ledger": [
@@ -244,7 +205,7 @@
   }
  ],
  "forward_validation": {
-  "done": 1,
+  "done": 2,
   "need": 60,
   "started_at": "2026-12-10",
   "closed": 1
@@ -4266,5 +4227,5 @@
    "nav": 0.9879
   }
  ],
- "sha256": "d208a865ed54ea50ae4218bb815a7a28645fbbc9962a461252081c16e58aac56"
+ "sha256": "fa6e0312c875f7edea37999fa7636e2f2144c24216e83f6a369bb4fc3240f7ec"
 }

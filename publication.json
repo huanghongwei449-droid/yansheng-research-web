@@ -980,7 +980,7 @@
     "premarket": "2026-12-11:premarket:77279306661fd8b9be1067fbdf36aabe42d652bdc7f7db5df91896057715b401",
     "close": "2026-12-11:close:c17a560f85596e58553ea511f68ff5689bb14782ae4e13b007310e2f059c43ee",
     "signal": "2026-12-11:signal:36a0bb76d62aa9387c9b7d94b884ed54d62262623e9ff4c1ae63ed088f7dd188",
-    "shortLeader": "2026-12-10:shortLeader:d208a865ed54"
+    "shortLeader": "2026-12-11:shortLeader:fa6e0312c875"
   },
   "currentReport": {
     "date": "2026-12-11",
@@ -995,9 +995,9 @@
     "blocked": 0
   },
   "shortLeader": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "page": "short-leader.html",
-    "sha256": "d208a865ed54ea50ae4218bb815a7a28645fbbc9962a461252081c16e58aac56",
+    "sha256": "fa6e0312c875f7edea37999fa7636e2f2144c24216e83f6a369bb4fc3240f7ec",
     "state": "holding",
     "nav": 0.9879,
     "codes": [
