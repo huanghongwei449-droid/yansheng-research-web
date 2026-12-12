@@ -1,6 +1,6 @@
 {
  "schema": "yansheng-short-leader-v1",
- "generated_at": "2026-12-12 23:03:19",
+ "generated_at": "2026-12-12 23:13:04",
  "data_cutoff": "2026-12-11",
  "params": {
   "n_sectors": 3,
@@ -205,9 +205,10 @@
   }
  ],
  "forward_validation": {
-  "done": 1,
+  "done": 2,
   "need": 60,
-  "started_at": "2026-12-10"
+  "started_at": "2026-12-10",
+  "closed": 1
  },
  "backtest": {
   "window": "2025-01-02 ~ 2026-12-10",
@@ -2286,5 +2287,5 @@
    "nav": 0.9879
   }
  ],
- "sha256": "5ee3e0188ab863d432d918edfb9d24bf555edad4071e9d1b99e5f921c36143ad"
+ "sha256": "c8e0edb042c4116f08d88dfc4f1adb0fccf3bc741c5dff25b63ac5d719014357"
 }
