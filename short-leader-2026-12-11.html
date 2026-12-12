@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研盛 · 短线龙头策略 2026-12-11</title><style>
+:root{--bg:#f4f6f8;--card:#fff;--line:#e6e9ef;--ink:#1c2536;--muted:#8a94a6;--accent:#2f6fed;--up:#d94a4a;--down:#2e9e6b;--navy:#18233b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 -apple-system,"Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 24px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.brand{font-weight:700;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav a{color:#3b4759;text-decoration:none;margin-right:22px;padding-bottom:12px;font-weight:600}
+nav a.active{color:var(--accent);border-bottom:2px solid var(--accent)}
+.asof{color:var(--muted);font-size:12px}
+.hero{border-radius:16px;padding:26px 28px;color:#fff;display:flex;justify-content:space-between;gap:28px;background:linear-gradient(120deg,#18233b,#1f2d4b)}
+.hero-flat{background:linear-gradient(120deg,#18233b,#233350)}
+.hero-pick{background:linear-gradient(120deg,#2f6fed,#4a86f7)}
+.hero-watch{background:linear-gradient(120deg,#3c4759,#55627a)}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);margin-bottom:12px}
+h1{font-size:26px;margin:0 0 8px;letter-spacing:.01em}
+.hero p{margin:0;color:rgba(255,255,255,.78);max-width:640px}
+.hero-side{display:flex;gap:38px;align-items:flex-end;text-align:right;flex:none}
+.hero-side b{display:block;font-size:22px;line-height:1.3}.hero-side i{display:block;font-size:11px;font-style:normal;color:rgba(255,255,255,.6)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0}
+.kpi{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(20,30,50,.05)}
+.kpi-label{color:var(--muted);font-size:12px}.kpi-value{font-size:24px;font-weight:700;margin:4px 0;letter-spacing:.01em}.kpi-sub{color:var(--muted);font-size:12px}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(20,30,50,.05)}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+h2{font-size:15px;margin:0;letter-spacing:.02em}h3.sub{font-size:13px;margin:18px 0 6px;color:#3b4759}
+.muted{color:var(--muted);font-size:12px}
+.chartbox{height:300px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+th{color:var(--muted);font-weight:600;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 6px;border-bottom:1px solid #f0f2f6;vertical-align:middle}
+.mono{font-variant-numeric:tabular-nums;font-family:"Segoe UI",system-ui,sans-serif}.strong{font-weight:600}
+.pos{color:var(--up)}.neg{color:var(--down)}
+.tag{display:inline-block;background:#eef3fe;color:#2f6fed;border-radius:999px;padding:1px 10px;font-size:12px}
+.tag-muted{background:#f1f3f7;color:#6b7688}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600}
+.pill-flat{background:#e9edf5;color:#44506a}.pill-open{background:#fdecec;color:#a13030}.pill-watch{background:#eef3fe;color:#2f6fed}
+.empty{background:#f7f9fc;border:1px dashed #d6dce8;border-radius:12px;padding:18px;color:#4a5568;margin-top:8px}
+.hint{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.7}
+.tiles{display:grid;gap:8px;margin-top:10px}
+.tile{border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-height:70px}
+.tile-name{font-size:12px;font-weight:600}.tile-pct{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile-5d{font-size:11px;opacity:.8}
+.narrative p{margin:0 0 10px}.narrative strong{color:#14203a}
+footer{color:var(--muted);font-size:11px;line-height:1.8;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column}.hero-side{gap:24px}}
+@media(max-width:700px){body{font-size:16px;line-height:1.85}header,.wrap,main{padding-left:14px;padding-right:14px}.kpis{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:14px}.card-head h3{font-size:16px}table{min-width:520px;font-size:14px}td,th{white-space:normal;min-width:4.5em;padding:8px 9px}td.num{white-space:nowrap}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.topbar{flex-wrap:wrap;gap:6px 10px;padding:12px 0;margin-bottom:14px}.topbar .brand{flex:0 0 100%;font-size:17px}.topbar nav{flex:0 0 100%;display:flex;gap:16px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}.topbar nav a{margin-right:0;padding-bottom:6px;font-size:14px}.topbar .asof{flex:0 0 100%;font-size:11.5px;line-height:1.6}}
+@media print{body{background:#fff}.card{box-shadow:none;border:1px solid var(--line)}}
+</style></head><body><div class="wrap">
+<div class="topbar"><div class="brand">研盛 · <span>短线龙头</span></div><nav><a href="strategy.html">每日策略</a><a href="strategies.html">全部策略</a><a href="short-leader.html" class="active">短线龙头</a><a href="compare.html">对比</a><a href="alerts.html">启动提示</a></nav>
+<div class="asof">观察池 2026-12-11 · 执行日 下一交易日 · 规则源自 openspec methodology/short-line-leader</div></div>
+
+<div class="hero hero-pick"><div><span class="badge">有持仓</span><h1>持有 冰山冷热（000530），等下一交易日开盘卖出</h1><p>2026-12-11 收盘后生成下一交易日观察池，共 7 只候选。触发条件：池内个股先触及涨停价，且是所属板块第一个上板的，才买下一根 5 分钟 bar 的开盘价。</p></div>
+<div class="hero-side">
+ <div><b>0.99x</b><i>账户净值</i></div>
+ <div><b>7</b><i>候选</i></div>
+ <div><b>1/60</b><i>前向验证</i></div></div></div>
+
+<div class="kpis"><div class="kpi"><div class="kpi-label">账户净值</div><div class="kpi-value">0.988x</div><div class="kpi-sub">初始 100 万 · 现 98.8 万</div></div><div class="kpi"><div class="kpi-label">单笔仓位</div><div class="kpi-value">30%</div><div class="kpi-sub">回测最优，冻结不改</div></div><div class="kpi"><div class="kpi-label">前向验证</div><div class="kpi-value">1/60 日</div><div class="kpi-sub">不足 60 日不称有效</div></div><div class="kpi"><div class="kpi-label">已完成交易</div><div class="kpi-value">2 笔</div><div class="kpi-sub">胜率 0%</div></div></div>
+
+<div class="empty">本交易日（2026-12-11）池内有 3 只触板，全池最早：冰山冷热（000530）；已按规则记入账本。</div>
+
+<div class="card" id="method">
+<div class="card-head"><h3>方法论</h3><span class="muted">这一页只做一件事：等板块里第一个上板的票，买它，次日开盘卖</span></div>
+<table><tr><td class='strong'>观察池</td><td>收盘后取涨停家数前 3 的板块，每板块至多 15 只，全池至多 40 只；排除一字板、ST、次新、低价高價与低流动性。</td></tr><tr><td class='strong'>触发</td><td>池内个股盘中最高价触及涨停价，且在其板块内是第一个上板的；同一交易日只取全池最早的一只。</td></tr><tr><td class='strong'>成交</td><td>买入价 = 触板后下一根 5 分钟 bar 的开盘价。不用当日最高价、不用收盘价。</td></tr><tr><td class='strong'>卖出</td><td>次一交易日首根 5 分钟 bar（09:30–09:35）开盘价卖出。</td></tr><tr><td class='strong'>仓位</td><td>单笔 30% 资金，同时最多 1 只，其余空仓；双边成本 0.2%。</td></tr><tr><td class='strong'>纪律</td><td>不补录、不事后改单、不在池外加仓；错过即放弃。</td></tr></table>
+<div class="hint">为什么不追"板块强度分"：回测里强度分越高封住率并不越高（各档位封住率横走），真正有信息的是"谁先上板"这个顺序。</div>
+</div>
+
+
+<div class="card" id="backtest">
+<div class="card-head"><h3>回测证据</h3><span class="muted">2025-01-02 ~ 2026-12-10 · 470 个交易日 · 5 分钟 bar · 含 0.2% 成本</span></div>
+<div class="grid2">
+  <div><div style="width:100%"><svg viewBox="0 0 760 220" style="width:100%;height:auto"><line x1="34" y1="186.0" x2="726" y2="186.0" stroke="#eef1f6"/><text x="28" y="190.0" font-size="10" fill="#8a94a6" text-anchor="end">0.97x</text><line x1="34" y1="110.0" x2="726" y2="110.0" stroke="#eef1f6"/><text x="28" y="114.0" font-size="10" fill="#8a94a6" text-anchor="end">2.37x</text><line x1="34" y1="34.0" x2="726" y2="34.0" stroke="#eef1f6"/><text x="28" y="38.0" font-size="10" fill="#8a94a6" text-anchor="end">3.77x</text><line x1="34" y1="184.3" x2="726" y2="184.3" stroke="#cfd6e4" stroke-dasharray="4 4"/><polyline points="34.0,183.5 35.5,181.9 37.0,180.2 38.4,180.3 39.9,178.6 41.4,182.2 42.9,182.3 44.3,181.7 45.8,180.0 47.3,181.1 48.8,181.5 50.2,181.7 51.7,182.0 53.2,183.0 54.7,181.3 56.1,182.2 57.6,184.7 59.1,186.0 60.6,184.5 62.0,184.3 63.5,184.3 65.0,184.5 66.5,184.5 67.9,185.6 69.4,185.4 70.9,184.1 72.4,184.1 73.8,183.5 75.3,184.0 76.8,184.9 78.3,184.7 79.7,183.3 81.2,181.7 82.7,181.7 84.2,181.7 85.6,181.7 87.1,181.5 88.6,181.7 90.1,180.1 91.5,178.3 93.0,180.2 94.5,179.4 96.0,179.4 97.4,179.1 98.9,179.2 100.4,179.8 101.9,179.1 103.3,178.6 104.8,178.2 106.3,178.9 107.8,179.6 109.2,180.3 110.7,182.8 112.2,183.1 113.7,182.9 115.2,184.0 116.6,184.1 118.1,185.1 119.6,183.5 121.1,184.1 122.5,184.2 124.0,183.8 125.5,183.6 127.0,183.0 128.4,183.2 129.9,181.6 131.4,181.3 132.9,180.0 134.3,179.2 135.8,180.0 137.3,179.4 138.8,178.5 140.2,178.1 141.7,177.1 143.2,177.3 144.7,177.4 146.1,175.6 147.6,174.1 149.1,173.2 150.6,173.9 152.0,173.5 153.5,172.8 155.0,172.7 156.5,172.2 157.9,172.3 159.4,171.6 160.9,172.5 162.4,172.7 163.8,174.5 165.3,174.5 166.8,172.6 168.3,172.0 169.7,172.1 171.2,172.9 172.7,173.7 174.2,171.9 175.6,171.5 177.1,171.0 178.6,171.8 180.1,172.2 181.5,171.2 183.0,170.3 184.5,171.0 186.0,171.0 187.4,171.8 188.9,172.2 190.4,171.7 191.9,172.0 193.4,175.3 194.8,178.3 196.3,176.7 197.8,178.4 199.3,178.5 200.7,178.9 202.2,178.9 203.7,179.1 205.2,177.4 206.6,178.6 208.1,178.8 209.6,178.4 211.1,177.1 212.5,177.1 214.0,176.4 215.5,174.6 217.0,172.1 218.4,172.1 219.9,172.1 221.4,170.5 222.9,171.1 224.3,170.4 225.8,168.8 227.3,168.9 228.8,169.3 230.2,168.7 231.7,169.7 233.2,171.9 234.7,171.8 236.1,171.7 237.6,171.8 239.1,172.1 240.6,171.3 242.0,171.0 243.5,170.5 245.0,170.4 246.5,169.4 247.9,170.0 249.4,169.5 250.9,168.3 252.4,169.4 253.8,169.5 255.3,169.3 256.8,168.0 258.3,167.7 259.7,167.6 261.2,167.8 262.7,166.8 264.2,166.4 265.7,165.8 267.1,164.7 268.6,163.9 270.1,166.1 271.6,167.6 273.0,168.4 274.5,170.0 276.0,169.0 277.5,168.6 278.9,167.9 280.4,166.9 281.9,165.8 283.4,166.9 284.8,165.9 286.3,166.1 287.8,164.0 289.3,164.7 290.7,163.7 292.2,163.7 293.7,164.3 295.2,163.3 296.6,162.8 298.1,164.1 299.6,166.3 301.1,166.4 302.5,165.3 304.0,165.1 305.5,166.6 307.0,164.5 308.4,164.8 309.9,164.2 311.4,161.1 312.9,160.9 314.3,161.8 315.8,159.5 317.3,160.7 318.8,160.1 320.2,163.5 321.7,161.3 323.2,160.9 324.7,160.8 326.1,161.2 327.6,163.3 329.1,161.2 330.6,159.2 332.0,160.2 333.5,160.3 335.0,160.6 336.5,163.2 337.9,164.6 339.4,162.4 340.9,160.2 342.4,157.9 343.9,155.6 345.3,157.4 346.8,158.5 348.3,156.1 349.8,156.2 351.2,156.5 352.7,154.6 354.2,154.1 355.7,153.4 357.1,153.5 358.6,153.4 360.1,152.9 361.6,150.4 363.0,148.9 364.5,147.2 366.0,149.4 367.5,150.1 368.9,151.3 370.4,153.3 371.9,153.4 373.4,152.6 374.8,153.7 376.3,154.9 377.8,153.7 379.3,152.6 380.7,151.9 382.2,149.4 383.7,148.5 385.2,147.0 386.6,147.3 388.1,146.9 389.6,145.7 391.1,146.7 392.5,145.4 394.0,144.8 395.5,144.9 397.0,143.5 398.4,140.7 399.9,137.3 401.4,136.2 402.9,133.2 404.3,138.1 405.8,137.6 407.3,137.2 408.8,135.8 410.2,136.4 411.7,136.0 413.2,134.8 414.7,135.0 416.1,135.0 417.6,135.4 419.1,138.6 420.6,142.6 422.1,141.7 423.5,142.4 425.0,140.7 426.5,142.9 428.0,142.6 429.4,140.3 430.9,137.4 432.4,134.4 433.9,134.5 435.3,135.3 436.8,135.5 438.3,135.5 439.8,135.0 441.2,131.9 442.7,132.3 444.2,131.8 445.7,128.7 447.1,125.4 448.6,123.5 450.1,120.1 451.6,118.3 453.0,116.5 454.5,116.5 456.0,120.8 457.5,117.3 458.9,113.7 460.4,114.2 461.9,110.6 463.4,106.8 464.8,108.2 466.3,107.2 467.8,106.0 469.3,106.1 470.7,105.1 472.2,104.1 473.7,100.1 475.2,104.4 476.6,99.7 478.1,95.6 479.6,91.4 481.1,90.1 482.5,91.2 484.0,91.2 485.5,89.7 487.0,87.5 488.4,85.4 489.9,83.2 491.4,82.3 492.9,82.3 494.3,79.4 495.8,78.6 497.3,76.2 498.8,73.9 500.3,71.6 501.7,70.1 503.2,66.1 504.7,66.3 506.2,62.8 507.6,64.9 509.1,66.3 510.6,63.8 512.1,59.3 513.5,54.1 515.0,54.2 516.5,60.4 518.0,55.2 519.4,50.3 520.9,44.8 522.4,49.8 523.9,51.7 525.3,51.0 526.8,48.2 528.3,52.8 529.8,50.0 531.2,51.3 532.7,48.6 534.2,47.9 535.7,48.7 537.1,49.1 538.6,52.9 540.1,49.2 541.6,52.1 543.0,52.3 544.5,51.8 546.0,50.9 547.5,49.2 548.9,49.2 550.4,50.2 551.9,52.3 553.4,52.9 554.8,50.0 556.3,49.5 557.8,50.6 559.3,48.0 560.7,45.2 562.2,38.3 563.7,36.7 565.2,35.3 566.6,34.0 568.1,44.1 569.6,43.3 571.1,47.0 572.6,50.2 574.0,44.2 575.5,47.9 577.0,42.4 578.5,45.8 579.9,47.1 581.4,49.6 582.9,52.3 584.4,52.1 585.8,53.0 587.3,50.2 588.8,49.3 590.3,54.5 591.7,55.1 593.2,49.7 594.7,51.0 596.2,50.3 597.6,49.6 599.1,49.1 600.6,46.4 602.1,47.8 603.5,52.3 605.0,53.8 606.5,55.7 608.0,55.1 609.4,55.6 610.9,59.3 612.4,59.9 613.9,54.6 615.3,59.7 616.8,58.2 618.3,52.9 619.8,47.5 621.2,46.0 622.7,47.2 624.2,43.1 625.7,42.8 627.1,47.4 628.6,46.4 630.1,48.5 631.6,51.9 633.0,50.3 634.5,49.4 636.0,43.7 637.5,46.4 638.9,50.6 640.4,56.2 641.9,54.8 643.4,63.9 644.8,63.0 646.3,62.5 647.8,57.3 649.3,52.0 650.8,54.5 652.2,61.7 653.7,62.1 655.2,56.9 656.7,62.0 658.1,61.7 659.6,67.1 661.1,62.1 662.6,64.5 664.0,59.4 665.5,54.3 667.0,56.7 668.5,61.9 669.9,64.9 671.4,63.3 672.9,65.9 674.4,69.6 675.8,68.8 677.3,66.7 678.8,61.6 680.3,69.6 681.7,71.9 683.2,69.2 684.7,64.2 686.2,67.9 687.6,65.4 689.1,67.1 690.6,65.0 692.1,59.8 693.5,56.0 695.0,51.8 696.5,54.1 698.0,58.8 699.4,62.6 700.9,57.4 702.4,55.2 703.9,57.0 705.3,55.6 706.8,50.2 708.3,53.5 709.8,57.0 711.2,56.1 712.7,55.4 714.2,50.0 715.7,53.1 717.1,52.8 718.6,58.2 720.1,52.9 721.6,54.6 723.0,54.8 724.5,57.9 726.0,59.8" fill="none" stroke="#c0392b" stroke-width="1.6"/><text x="34" y="212" font-size="10" fill="#8a94a6">2025-01-02</text><text x="726" y="212" font-size="10" fill="#8a94a6" text-anchor="end">2026-12-10</text></svg></div>
+       <div class="hint">含 0.2% 双边成本。触板 52,311 次，封住率 69.7%。</div></div>
+  <div>
+    <table><thead><tr><th>规则</th><th>笔数</th><th>单笔均值</th><th>胜率</th><th>净值</th><th>最大回撤</th></tr></thead>
+    <tbody><tr><td>R0 全部触板</td><td class='mono'>52311</td><td class='mono'>+0.08%</td><td class='mono'>+48%</td><td class='mono'>0.95x</td><td class='mono'>-26.4%</td></tr><tr><td>R1 序位1（冻结规则）</td><td class='mono'>11307</td><td class='mono'>+0.50%</td><td class='mono'>+52%</td><td class='mono'>3.30x</td><td class='mono'>-18.5%</td></tr><tr><td>R2 序位1+首板</td><td class='mono'>7047</td><td class='mono'>+0.29%</td><td class='mono'>+49%</td><td class='mono'>2.26x</td><td class='mono'>-16.4%</td></tr><tr><td>R5 首板+强度≥90+序位1</td><td class='mono'>164</td><td class='mono'>+0.57%</td><td class='mono'>+49%</td><td class='mono'>1.18x</td><td class='mono'>-14.4%</td></tr><tr><td>R3 只做首板</td><td class='mono'>40355</td><td class='mono'>-0.02%</td><td class='mono'>+47%</td><td class='mono'>0.73x</td><td class='mono'>-33.6%</td></tr><tr><td>R4 序位1+板块昨日≥2家涨停</td><td class='mono'>6558</td><td class='mono'>+0.77%</td><td class='mono'>+54%</td><td class='mono'>2.39x</td><td class='mono'>-42.5%</td></tr></tbody></table>
+    <div class="hint">成交假设偏乐观：按触板后下一根 bar 开盘价成交，未计排队与滑点；样本内统计，需前向验证。</div>
+  </div>
+</div>
+<table><thead><tr><th>年份</th><th>笔数</th><th>单笔均值</th><th>胜率</th></tr></thead><tbody><tr><td>2025</td><td class='mono'>243</td><td class='mono'>+0.77%</td><td class='mono'>+55%</td></tr><tr><td>2026</td><td class='mono'>227</td><td class='mono'>+1.04%</td><td class='mono'>+57%</td></tr></tbody></table>
+</div>
+
+<div class="card" id="pool">
+<div class="card-head"><h3>下一交易日观察池</h3><span class="muted">2026-12-11 收盘生成 · 仅用于下一交易日</span></div>
+<div class="tiles"><div class="tile" style="background:#f2f5fb"><span class="tile-name">轻工制造</span><span class="tile-pct">8 家涨停</span><span class="tile-5d">首板 7 · 强度分 4.8</span></div><div class="tile" style="background:#f2f5fb"><span class="tile-name">社会服务</span><span class="tile-pct">6 家涨停</span><span class="tile-5d">首板 4 · 强度分 7.0</span></div><div class="tile" style="background:#f2f5fb"><span class="tile-name">农林牧渔</span><span class="tile-pct">5 家涨停</span><span class="tile-5d">首板 4 · 强度分 4.5</span></div></div>
+<table><thead><tr><th>代码</th><th>名称</th><th>板块</th><th>类型</th><th>状态</th><th>今收</th><th>明日涨停价</th><th>20日均额</th></tr></thead>
+<tbody><tr><td class='mono'>001221</td><td class='strong'>悍高集团</td><td>轻工制造</td><td class='mono'>首板</td><td class='mono'>封住</td><td class='mono'>42.86</td><td class='mono'><b>42.86</b></td><td class='mono'>1.3 亿</td></tr><tr><td class='mono'>600356</td><td class='strong'>恒丰纸业</td><td>轻工制造</td><td class='mono'>首板</td><td class='mono'>封住</td><td class='mono'>12.22</td><td class='mono'><b>12.22</b></td><td class='mono'>1.4 亿</td></tr><tr><td class='mono'>000978</td><td class='strong'>桂林旅游</td><td>社会服务</td><td class='mono'>连板</td><td class='mono'>封住</td><td class='mono'>7.47</td><td class='mono'><b>7.47</b></td><td class='mono'>1.1 亿</td></tr><tr><td class='mono'>300313</td><td class='strong'>天山生物</td><td>农林牧渔</td><td class='mono'>首板</td><td class='mono'>封住</td><td class='mono'>11.40</td><td class='mono'><b>11.40</b></td><td class='mono'>1.0 亿</td></tr><tr><td class='mono'>600467</td><td class='strong'>好当家</td><td>农林牧渔</td><td class='mono'>首板</td><td class='mono'>封住</td><td class='mono'>3.82</td><td class='mono'><b>3.82</b></td><td class='mono'>11.5 亿</td></tr><tr><td class='mono'>600127</td><td class='strong'>金健米业</td><td>农林牧渔</td><td class='mono'>首板</td><td class='mono'>封住</td><td class='mono'>9.57</td><td class='mono'><b>9.57</b></td><td class='mono'>12.7 亿</td></tr><tr><td class='mono'>002696</td><td class='strong'>百洋股份</td><td>农林牧渔</td><td class='mono'>连板</td><td class='mono'>封住</td><td class='mono'>7.77</td><td class='mono'><b>7.77</b></td><td class='mono'>4.4 亿</td></tr></tbody></table>
+<div class="hint">只看这张表。表外的票涨停不算信号；开盘即一字板的不买（买不到）。</div>
+</div>
+
+<div class="card" id="ledger">
+<div class="card-head"><h3>交易账本</h3><span class="muted">只追加 · 同日重跑幂等 · 未到卖出日显示待结算</span></div>
+<table><thead><tr><th>交易日</th><th>名称</th><th>代码</th><th>板块</th><th>触板</th><th>买入</th><th>卖出</th><th>收益</th></tr></thead>
+<tbody><tr><td class='mono'>2026-12-11</td><td class='strong'>冰山冷热</td><td class='mono'>000530</td><td>机械设备</td><td class='mono'>09:35</td><td class='mono'>12.82</td><td class='mono'>—</td><td class='mono '>待结算</td></tr><tr><td class='mono'>2026-12-10</td><td class='strong'>海洋王</td><td class='mono'>002724</td><td>家用电器</td><td class='mono'>09:45</td><td class='mono'>11.48</td><td class='mono'>11.04</td><td class='mono neg'>-4.03%</td></tr></tbody></table>
+</div>
+
+<footer>规则版本：openspec methodology/short-line-leader（冻结参数 单笔 30% / 成本 0.2%）。
+回测为样本内统计；前向验证满 60 个交易日前不构成有效性证明。本页是研究记录，不构成投资建议。
+生成时间 2026-12-12 23:03:19</footer>
+</div></body></html>
