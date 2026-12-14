@@ -3,21 +3,21 @@
     {
       "account_id": "acc-core",
       "bootstrap": true,
-      "cash": 2818560.13,
+      "cash": 1235974.89,
       "currency": "CNY",
-      "equity": 2818560.13,
-      "equity_index": 2.8186,
+      "equity": 1235974.89,
+      "equity_index": 1.236,
       "forward_validation": {
-        "sessions_done": 3,
+        "sessions_done": 0,
         "sessions_required": 60,
-        "started_at": "2026-11-06",
+        "started_at": "2026-12-14",
         "status": "recording"
       },
       "holdings_count": 0,
       "json": "strategy.json",
       "kind": "alpha",
-      "latest_signal_date": "2026-12-11",
-      "ledger_source": "bootstrap:strategy/data/positions.json",
+      "latest_signal_date": "2026-12-14",
+      "ledger_source": "bootstrap:strategy/data/positions-daily-v3.json",
       "name": "语料首提 + 簇热度 + 确认型空仓",
       "nominal_capital": 1000000.0,
       "page": "strategy.html",
@@ -28,6 +28,6 @@
       "strategy_id": "core"
     }
   ],
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-14",
   "schema": "yansheng-strategy-index-v1"
 }
