@@ -54,11 +54,11 @@
     let out = '<div class="label">公司研究 / '+escape(c.research_date)+' · '+escape(c.depth)+'</div><h1>'+escape(c.name)+' <small>'+escape(c.code)+'</small></h1>';
     if (c.role) out += '<p>'+escape(c.role)+'</p>';
     if (c.direction) out += '<p><a href="directions.html#'+escape(c.direction)+'">查看方向变化</a></p>';
-    out += '<h2>当前判断</h2><p>'+escape(c.change || c.summary)+'</p>';
+    out += '<h2>'+(c.historical?'当时判断':'当前判断')+'</h2><p>'+escape(c.change || c.summary)+'</p>';
     if(c.status) out += '<p>'+escape(c.status)+'</p>';
     if(c.premise) out += '<h3>为什么关注</h3><p>'+escape(c.premise)+'</p>';
     if(c.observed) out += '<h3>当天验证</h3><p>'+escape(c.observed)+'</p>';
-    out += '<h3>下一步验证</h3><p>'+escape(c.next || '等待新的公司证据与市场表现。')+'</p>';
+    out += '<h3>'+(c.historical?'当时的验证条件':'下一步验证')+'</h3><p>'+escape(c.next || '等待新的公司证据与市场表现。')+'</p>';
     if(c.boundary) out += '<p>'+escape(c.boundary)+'</p>';
     if(c.conditions?.length) {
       out += '<h3>原条件与结果</h3>';

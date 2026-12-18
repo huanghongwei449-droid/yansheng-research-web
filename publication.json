@@ -895,16 +895,23 @@
       "identity": "正式版",
       "sha256": "51e652f500125a6bce9e0a10cd3a5f9c83bebad830f159397ccd73023af9ebd9",
       "page": "report-2026-12-18-premarket-51e652f50012.html"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "close",
+      "identity": "正式版",
+      "sha256": "8875d671d1bece6ffd3d4afc69fc4263f99b56afddd5132578f4fbd7406f677b",
+      "page": "report-2026-12-18-close-8875d671d1be.html"
     }
   ],
   "poolDate": "2026-12-18",
   "schema": "yansheng-publication-v2",
-  "release_id": "91aef5ef0c3397949cc44498",
+  "release_id": "e0e62e8f335ef8411a5d777f",
   "published_at": null,
-  "prepared_at": "2026-12-17T22:53:24.176505+00:00",
+  "prepared_at": "2026-12-18T07:25:11.644039+00:00",
   "bundle": {
-    "path": "release-91aef5ef0c3397949cc44498.json",
-    "sha256": "8b887268adcbb1227e48b44fdfcec8f88b620004d03cb0f04722c88be640abac"
+    "path": "release-e0e62e8f335ef8411a5d777f.json",
+    "sha256": "0e67ee827922f74f7b7d70f2f0277437cafa1e6916fd9da9dda3e1278ae67629"
   },
   "companyDates": {
     "002080": "2026-12-01",
@@ -1041,13 +1048,13 @@
   },
   "latest": {
     "premarket": "2026-12-18:premarket:51e652f500125a6bce9e0a10cd3a5f9c83bebad830f159397ccd73023af9ebd9",
-    "close": "2026-12-17:close:b495ec09862e6fc3a0a0f56bcfff5941a52c9edbdc043c7fa7ea857fe91c61fe",
+    "close": "2026-12-18:close:8875d671d1bece6ffd3d4afc69fc4263f99b56afddd5132578f4fbd7406f677b",
     "shortLeader": "2026-12-17:shortLeader:e36ce3f7f4a7",
     "signal": "2026-12-17:signal:a528bfcba4e0d30ebdf89cac36b642e2d54da12b594c17af7dcf2db1b9925fb4"
   },
   "currentReport": {
     "date": "2026-12-18",
-    "session": "premarket"
+    "session": "close"
   },
   "shortLeader": {
     "date": "2026-12-17",
