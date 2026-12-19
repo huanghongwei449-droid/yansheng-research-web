@@ -114,3 +114,62 @@
   });
   observer.observe(document.body,{childList:true,subtree:true});
 })();
+
+;(() => {
+  if (window.YANSHENG_HISTORICAL !== false || !/\/(?:index\.html|today\.html)?$/.test(location.pathname)) return;
+  const head=document.querySelector('header#reading'), nav=head?.querySelector('nav');
+  if(!nav || head.classList.contains('ys-main-nav')) return;
+  head.classList.add('ys-main-nav');
+  if(!nav.querySelector('a[href="portfolio.html"]')){
+    const a=document.createElement('a'); a.href='portfolio.html'; a.textContent='主组合';
+    nav.insertBefore(a,nav.lastElementChild);
+  }
+  const css=document.createElement('style');
+  css.textContent=`
+  body header#reading.ys-main-nav{background:#122952!important}
+  body:has(header.ys-main-nav) button[aria-pressed=true]{background:#214eae!important;color:#fff!important}
+  body header#reading.ys-main-nav nav a[href="portfolio.html"]{color:#ffcf83!important;font-weight:750}
+  .rd .ys-plan-link{display:flex!important;align-items:center;justify-content:space-between;gap:10px;background:#f0f5ff;color:#194789!important;padding:12px 16px;border:1px solid #d8e4fb;border-radius:9px;margin:12px 0 16px;font-size:15px;line-height:1.55;text-decoration:none!important;font-weight:600}
+  .rd .ys-plan-link:after{content:'→';font-size:18px}
+  .rd .ys-board-note{font-size:14px;line-height:1.75;color:#465976;display:block;margin:0 0 16px}
+  @media(max-width:560px){
+   body header#reading.ys-main-nav{gap:7px!important;padding-inline:12px!important;justify-content:space-between!important}
+   body header#reading.ys-main-nav .brand{font-size:17px!important}
+   body header#reading.ys-main-nav nav{gap:10px!important;flex-wrap:wrap;max-width:100%}
+   body header#reading.ys-main-nav nav a{font-size:13px!important;padding-inline:0!important;white-space:nowrap}
+   body header#reading.ys-main-nav nav svg{display:none!important}
+  }
+  @media(max-width:360px){body header#reading.ys-main-nav nav{gap:6px!important}body header#reading.ys-main-nav nav a{font-size:12px!important}}
+  `; document.head.append(css);
+  const links=[];
+  for(const article of document.querySelectorAll('article.doc[data-date]')){
+    const intro=article.querySelector('.rd-primary .prose');
+    if(!intro || !['close','premarket'].includes(article.id))continue;
+    const a=document.createElement('a');a.className='ys-plan-link';a.href='portfolio.html';a.textContent='看最新主组合 · 关注名单、仓位与退出';
+    (intro.querySelector(':scope > .rgcall,:scope > .takeaway') || intro.firstElementChild || intro).after(a);
+    links.push([article,a]);
+    if(article.id==='close' && article.dataset.date==='2026-12-18'){
+      const note=document.createElement('details');note.className='ys-board-note';
+      const sm=document.createElement('summary');sm.textContent='连板更正 · 周五两只电力股均为首板';
+      note.append(sm,document.createTextNode('近六个交易日大连热电、华电辽能分别涨停四次、三次。原文把多日内的涨停次数写成了连板。国光电器为三连板，西安饮食、诚邦股份和峨眉山Ａ均为本轮首板。'));a.after(note);
+    }
+  }
+  if(!/^https?:$/.test(location.protocol) || !links.length)return;
+  function reset(){
+    for(const [article,a] of links) if(a.dataset.until && new Date(Date.now()+28800000).toISOString().slice(0,16)>=a.dataset.until)
+      a.textContent='看最新主组合 · 上次开盘计划与结果';
+  }
+  fetch('portfolio.html',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(data=>{
+    const page=new DOMParser().parseFromString(data,'text/html');
+    const val=key=>page.querySelector('meta[name="portfolio-'+key+'"]')?.content || '';
+    const day=val('day'),next=val('next'),msg=val('message');
+    if(![day,next].every(d=>/^20\d\d-\d\d-\d\d$/.test(d)) || next<=day || !msg || msg.length>76)return;
+    for(const [article,a] of links){
+      if(article.dataset.date!==(article.id==='close'?day:next))continue;
+      a.dataset.until=next+'T09:25';
+      a.textContent=next.slice(5).replace('-','/')+' 开盘 · '+(msg.includes('主组合')?'':'主组合 · ')+msg;
+    }
+    reset();window.addEventListener('pageshow',reset);document.addEventListener('visibilitychange',reset);
+    setInterval(reset,60000);
+  }).catch(()=>{});
+})();
