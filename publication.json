@@ -916,16 +916,37 @@
       "identity": "正式版",
       "sha256": "6c09aab2b265ba70830bb4a00397a6c037be86a551764d56a42a28d301cc8f35",
       "page": "report-2026-12-21-close-6c09aab2b265.html"
+    },
+    {
+      "date": "2026-12-22",
+      "session": "premarket",
+      "identity": "正式版",
+      "sha256": "7267eaca87f2fc8068b5242534aa9ebbd2a94fdb5e3a9bd4a61ec1bfa77dd65c",
+      "page": "report-2026-12-22-premarket-7267eaca87f2.html"
+    },
+    {
+      "date": "2026-12-22",
+      "session": "premarket",
+      "identity": "正式版",
+      "sha256": "92c7cd911402094ce042255a1603d43fe008871bcb68f40415eeab25cacd2589",
+      "page": "report-2026-12-22-premarket-92c7cd911402.html"
+    },
+    {
+      "date": "2026-12-22",
+      "session": "premarket",
+      "identity": "正式版",
+      "sha256": "e1ba98271035b82d6630b663ee04bd31a924be51afd3cebfdb4d17e9f00b271f",
+      "page": "report-2026-12-22-premarket-e1ba98271035.html"
     }
   ],
-  "poolDate": "2026-12-21",
+  "poolDate": "2026-12-22",
   "schema": "yansheng-publication-v2",
-  "release_id": "a989645ce75ca4390d7daa1e",
+  "release_id": "5422ac2e1f0d6dfa6054e4ad",
   "published_at": null,
-  "prepared_at": "2026-12-21T07:36:10.626097+00:00",
+  "prepared_at": "2026-12-21T23:15:00.413498+00:00",
   "bundle": {
-    "path": "release-a989645ce75ca4390d7daa1e.json",
-    "sha256": "c4154d596e67f406c7da4299eee715066a27ce14f13b9b130b8ba17e9bff05cd"
+    "path": "release-5422ac2e1f0d6dfa6054e4ad.json",
+    "sha256": "01927a4c47cec228ed543125883aa5c71d401390903c23b2679e2ede5011744f"
   },
   "companyDates": {
     "002080": "2026-12-01",
@@ -1061,14 +1082,14 @@
     "002865": "2026-12-01"
   },
   "latest": {
-    "premarket": "2026-12-21:premarket:93173f83cad02ac8aa42525ee92f3d87df168efe5500f14302730acf21b61468",
+    "premarket": "2026-12-22:premarket:e1ba98271035b82d6630b663ee04bd31a924be51afd3cebfdb4d17e9f00b271f",
     "close": "2026-12-21:close:6c09aab2b265ba70830bb4a00397a6c037be86a551764d56a42a28d301cc8f35",
     "shortLeader": "2026-12-21:shortLeader:2dfb0ab79040",
     "signal": "2026-12-21:signal:4bf5c98236492c09e394a618036c7f7b87381daa8f32f80c8733bec7685e80cc"
   },
   "currentReport": {
-    "date": "2026-12-21",
-    "session": "close"
+    "date": "2026-12-22",
+    "session": "premarket"
   },
   "shortLeader": {
     "date": "2026-12-21",
