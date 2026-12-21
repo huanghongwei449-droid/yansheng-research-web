@@ -11,7 +11,7 @@
   const old=main.querySelector('article#premarket[data-date="2026-12-21"] .rd-primary:not([data-correction])');
   if(old && old.querySelector('.rd-title')?.textContent.trim()==='隔夜平台强制造弱，A股半导体资金回流仍要看量' && old.textContent.includes('6.7123') && old.textContent.includes('西安饮食八连板')){
    const tpl=document.createElement('template');
-   tpl.innerHTML="<section class=\"rd-primary\" data-correction=\"93173f83cad0\">\n<div class=\"ys-copy\">\n<div class=\"rd-meta\">2026-12-21　/　盘前研究　·　资料截至 06:43　·　修订版</div>\n<div class=\"rd-title\" role=\"heading\" aria-level=\"1\">网安看银行改造，机器人看动作采集</div>\n<div class=\"prose\">\n<p class=\"lede\">上周五全 A 有 3,726 家下跌，东信和平、太极股份双双涨停，做声学产品的国光电器走出三连板。周末，星球里从微软的加密时间表聊到了银行改造，从 AI 新模型聊到了机器人怎么学动作。</p>\n<p>美股也在挑方向。纳指涨 1.92%，苹果和特斯拉跑赢指数，费城半导体指数只涨 0.14%。<a href=\"#pool-premarket\">看盘前观察池 ↓</a></p>\n<figure class=\"ys-bars\"><figcaption>上周五美股收盘　·　终端强，存储弱</figcaption>\n<div><span>特斯拉</span><i style=\"--bar:37%\"></i><b>+4.60%</b></div>\n<div><span>苹果</span><i style=\"--bar:22%\"></i><b>+2.75%</b></div>\n<div><span>纳斯达克</span><i style=\"--bar:15.4%\"></i><b>+1.92%</b></div>\n<div><span>费城半导体</span><i style=\"--bar:1.1%\"></i><b>+0.14%</b></div>\n<div class=\"fall\"><span>美光</span><i style=\"--bar:50%\"></i><b>−6.22%</b></div></figure>\n<h2 class=\"story-h\">银行升级加密，钱花在哪儿？</h2>\n<p>微软把关键产品和服务切换到抗量子加密的目标从 2029 年提前到 2027 年底。国内也有现成例子。12 月 8 日，四川天府银行为手机银行改造招标，清单里有一台加密机，还有手机端和后台的软件。</p>\n<p>这类改造有两处机会。硬件看做密码设备的<b>三未信安</b>。手机银行改用新设备，还要改程序、做测试，软件看服务银行的<b>宇信科技</b>。</p>\n<p>星球里，安全与密码比智能体少一篇讨论。近三天，安全方向 16 只里有 11 只上涨，智能体的 5 只都没涨。</p>\n<div data-keep=\".rgheat\"></div>\n<h2 class=\"story-h\">AI 走出屏幕，靠什么干活？</h2>\n<p><b>机器人</b>　星球里 17 篇谈到 GPT‑6.3 的讨论，有 14 篇也谈到具身智能或真机。英伟达的 SuperSONIC 展示了训练过程。开门、拉抽屉，靠人遥控示范了 210 小时。换个房间怎么走，在三千多个虚拟场景里练。训练数据采集看<b>海天瑞声</b>，仿真软件看<b>索辰科技</b>。</p>\n<p><b>端侧应用</b>　郭明錤预计，OpenAI 首款消费硬件量产推迟到明年二季度。AI 助手要随身用，先得听清人声，再把指令交给设备执行。<b>国光电器</b>做声学产品，<b>中科创达</b>把智能助手接入眼镜。</p>\n<h2 class=\"story-h\">MATCH 涉及哪些零部件？</h2>\n<p>美国参院通过的出口管制方案，本周排上众院议程。拟审查的清单点到静电吸盘和部分射频电源。对晶圆厂，这是备件供应风险。若转向本土采购，吸盘看<b>江丰电子</b>，射频电源看<b>恒运昌</b>。材料用量还得跟着开工率走。</p>\n<h2 class=\"story-h\">美债利率压估值，铜价影响谁的成本？</h2>\n<p>美联储本月加息后，美国十年期国债收益率仍在 4.98%，对靠远期利润支撑估值的科技股不利。上周五只降了 1 个基点，难以解释科技股内部的分化。伦铜接近每吨 1.2 万美元，铜矿能卖得更贵，签了固定价合同又没锁定铜价的线缆厂则要多付原料钱。</p>\n<details class=\"rd-more\"><summary>利率、汇率和大宗商品报价</summary><div data-keep=\".macro\"></div>\n<p>上周参考价按北京时间计，12 月 19 日 02:59 伦铜每吨 11,968.77 美元，05:59 纽约原油每桶 81.10 美元、纽约黄金每盎司 3,672.32 美元。</p></details>\n</div>\n<div data-keep=\".chain\"></div>\n<div class=\"endnote\">文中公司为产业举例，早间计划见观察池。　<a href=\"report-2026-12-21-premarket-93173f83cad0.html\">06:57 原刊</a></div>\n</div>\n<div data-keep=\".stock-pool\"></div></section>";
+   tpl.innerHTML="<section class=\"rd-primary\" data-correction=\"93173f83cad0\">\n<div class=\"ys-copy\">\n<div class=\"rd-meta\">2026-12-21　/　盘前研究　·　资料截至 06:43　·　修订版</div>\n<div class=\"rd-title\" role=\"heading\" aria-level=\"1\">网安看银行改造，机器人看动作采集</div>\n<div class=\"prose\">\n<p class=\"lede\">周末星球里有两条线索。微软提前加密升级，国内银行也在改加密设备和手机银行软件。机器人要学会开门、拿东西，先得有人采集动作，再用仿真软件反复练。</p>\n<h2 class=\"story-h\">高利率下，资金挑着买科技股</h2>\n<p>美联储本月加息后，美国十年期国债收益率仍在 4.98%。利率越高，越靠远期利润支撑的科技股，估值压力越大。但上周五美债收益率只降了 1 个基点，解释不了科技股之间的差距。</p>\n<p>伦铜接近每吨 1.2 万美元。铜矿能卖得更贵，签了固定价合同又没锁定铜价的线缆厂，原料成本却跟着上升。</p>\n<details class=\"rd-more\"><summary>利率、汇率和大宗商品报价</summary><div data-keep=\".macro\"></div>\n<p>上周参考价按北京时间计，12 月 19 日 02:59 伦铜每吨 11,968.77 美元，05:59 纽约原油每桶 81.10 美元、纽约黄金每盎司 3,672.32 美元。</p></details>\n<p>上周五，美股涨得更好的是终端。苹果和特斯拉跑赢纳指，费城半导体指数只涨了 0.14%。</p>\n<figure class=\"ys-bars\"><figcaption>上周五美股收盘　·　终端强，存储弱</figcaption>\n<div><span>特斯拉</span><i style=\"--bar:37%\"></i><b>+4.60%</b></div>\n<div><span>苹果</span><i style=\"--bar:22%\"></i><b>+2.75%</b></div>\n<div><span>纳斯达克</span><i style=\"--bar:15.4%\"></i><b>+1.92%</b></div>\n<div><span>费城半导体</span><i style=\"--bar:1.1%\"></i><b>+0.14%</b></div>\n<div class=\"fall\"><span>美光</span><i style=\"--bar:50%\"></i><b>−6.22%</b></div></figure>\n<p>同一天，A 股有 3,726 家下跌，东信和平、太极股份却双双涨停，做声学产品的国光电器走出三连板。周末的消息给了这两个方向新的看点。</p>\n<h2 class=\"story-h\">银行升级加密，钱花在哪儿？</h2>\n<p>微软把关键产品和服务切换到抗量子加密的目标从 2029 年提前到 2027 年底。国内也有现成例子。12 月 8 日，四川天府银行为手机银行改造招标，清单里有一台加密机，还有手机端和后台的软件。</p>\n<p>这类改造有两处机会。硬件看做密码设备的<b>三未信安</b>。手机银行改用新设备，还要改程序、做测试，软件看服务银行的<b>宇信科技</b>。</p>\n<p>星球里，安全与密码比智能体少一篇讨论。近三天，安全方向 16 只里有 11 只上涨，智能体的 5 只都没涨。</p>\n<div data-keep=\".rgheat\"></div>\n<h2 class=\"story-h\">AI 走出屏幕，靠什么干活？</h2>\n<p><b>机器人</b>　星球里 17 篇谈到 GPT‑6.3 的讨论，有 14 篇也谈到具身智能或真机。英伟达的 SuperSONIC 展示了训练过程。开门、拉抽屉，靠人遥控示范了 210 小时。换个房间怎么走，在三千多个虚拟场景里练。训练数据采集看<b>海天瑞声</b>，仿真软件看<b>索辰科技</b>。</p>\n<p><b>端侧应用</b>　郭明錤预计，OpenAI 首款消费硬件量产推迟到明年二季度。AI 助手要随身用，先得听清人声，再把指令交给设备执行。<b>国光电器</b>做声学产品，<b>中科创达</b>把智能助手接入眼镜。</p>\n<h2 class=\"story-h\">半导体设备，为什么先看零部件？</h2>\n<p>星球在谈 MATCH。美国众院本周议程里的出口管制法案 S.6088，具体写了什么？草案要求审查的范围包括静电吸盘和部分射频电源。对晶圆厂，这是备件供应风险。若转向本土采购，吸盘看<b>江丰电子</b>，射频电源看<b>恒运昌</b>。材料用量还得跟着开工率走。</p>\n\n</div>\n<div data-keep=\".chain\"></div>\n<div class=\"endnote\">文中公司为产业举例，早间计划见今日观察仓。</div><details class=\"rd-more\"><summary>早间原文</summary><a href=\"report-2026-12-21-premarket-93173f83cad0.html\">06:57 原刊</a></details>\n</div>\n<div data-keep=\".stock-pool\"></div></section>";
    const body=tpl.content.firstElementChild;
    for(const slot of body.querySelectorAll('[data-keep]')){
     const source=old.querySelector(slot.dataset.keep);
@@ -162,58 +162,102 @@
 ;(() => {
   if (window.YANSHENG_HISTORICAL !== false || !/\/(?:index\.html|today\.html)?$/.test(location.pathname)) return;
   const head=document.querySelector('header#reading'), nav=head?.querySelector('nav');
-  if(!nav || head.classList.contains('ys-main-nav')) return;
+  if(!nav || head.classList.contains('ys-main-nav'))return;
   head.classList.add('ys-main-nav');
-  if(!nav.querySelector('a[href="portfolio.html"]')){
-    const a=document.createElement('a'); a.href='portfolio.html'; a.textContent='主组合';
-    nav.insertBefore(a,nav.lastElementChild);
-  }
-  const css=document.createElement('style');
-  css.textContent=`
-  body header#reading.ys-main-nav{background:#122952!important}
-  body:has(header.ys-main-nav) button[aria-pressed=true]{background:#214eae!important;color:#fff!important}
-  body header#reading.ys-main-nav nav a[href="portfolio.html"]{color:#ffcf83!important;font-weight:750}
-  .rd .ys-plan-link{display:flex!important;align-items:center;justify-content:space-between;gap:10px;background:#f0f5ff;color:#194789!important;padding:12px 16px;border:1px solid #d8e4fb;border-radius:9px;margin:12px 0 16px;font-size:15px;line-height:1.55;text-decoration:none!important;font-weight:600}
-  .rd .ys-plan-link:after{content:'→';font-size:18px}
-  .rd .ys-board-note{font-size:14px;line-height:1.75;color:#465976;display:block;margin:0 0 16px}
-  @media(max-width:560px){
-   body header#reading.ys-main-nav{gap:7px!important;padding-inline:12px!important;justify-content:space-between!important}
-   body header#reading.ys-main-nav .brand{font-size:17px!important}
-   body header#reading.ys-main-nav nav{gap:10px!important;flex-wrap:wrap;max-width:100%}
-   body header#reading.ys-main-nav nav a{font-size:13px!important;padding-inline:0!important;white-space:nowrap}
-   body header#reading.ys-main-nav nav svg{display:none!important}
-  }
-  @media(max-width:360px){body header#reading.ys-main-nav nav{gap:6px!important}body header#reading.ys-main-nav nav a{font-size:12px!important}}
-  `; document.head.append(css);
-  const links=[];
+  const pages=[['#reading','今日研究'],['model.html','主组合'],['independent.html','独立策略']];
+  nav.replaceChildren(...pages.map(([href,title],i)=>{
+    const a=document.createElement('a');a.href=href;a.textContent=title;
+    if(!i)a.setAttribute('aria-current','page');
+    return a;
+  }));
+  const update=()=>{
+    const current=document.querySelector('article.doc:not([hidden])');
+    if(!current||!['close','premarket'].includes(current.id))return;
+    for(let i=1;i<pages.length;i++){
+      nav.children[i].href=pages[i][0]+'?session='+current.id;
+    }
+  };
+  const watch=new MutationObserver(update);
+  const issue=document.querySelector('aside[data-current-session]')?.dataset.currentSession;
   for(const article of document.querySelectorAll('article.doc[data-date]')){
-    const intro=article.querySelector('.rd-primary .prose');
-    if(!intro || !['close','premarket'].includes(article.id))continue;
-    const a=document.createElement('a');a.className='ys-plan-link';a.href='portfolio.html';a.textContent='看最新主组合 · 关注名单、仓位与退出';
-    (intro.querySelector(':scope > .rgcall,:scope > .takeaway') || intro.firstElementChild || intro).after(a);
-    links.push([article,a]);
-    if(article.id==='close' && article.dataset.date==='2026-12-18'){
-      const note=document.createElement('details');note.className='ys-board-note';
-      const sm=document.createElement('summary');sm.textContent='连板更正 · 周五两只电力股均为首板';
-      note.append(sm,document.createTextNode('近六个交易日大连热电、华电辽能分别涨停四次、三次。原文把多日内的涨停次数写成了连板。国光电器为三连板，西安饮食、诚邦股份和峨眉山Ａ均为本轮首板。'));a.after(note);
+    watch.observe(article,{attributes:true,attributeFilter:['hidden']});
+    const session=article.id, pool=article.querySelector('.rd-primary .stock-pool');
+    if(!pool)continue;
+    const title=pool.querySelector('h2.story-h');
+    if(title && /^(今日|下一交易日)观察[池仓]$/.test(title.textContent.trim())){
+      title.textContent=session==='premarket'?'今日观察仓':'下一交易日观察仓';
     }
-  }
-  if(!/^https?:$/.test(location.protocol) || !links.length)return;
-  function reset(){
-    for(const [article,a] of links) if(a.dataset.until && new Date(Date.now()+28800000).toISOString().slice(0,16)>=a.dataset.until)
-      a.textContent='看最新主组合 · 早间计划回看';
-  }
-  fetch('portfolio.html',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(data=>{
-    const page=new DOMParser().parseFromString(data,'text/html');
-    const val=key=>page.querySelector('meta[name="portfolio-'+key+'"]')?.content || '';
-    const day=val('day'),next=val('next'),msg=val('message');
-    if(![day,next].every(d=>/^20\d\d-\d\d-\d\d$/.test(d)) || next<=day || !msg || msg.length>76)return;
-    for(const [article,a] of links){
-      if(article.dataset.date!==(article.id==='close'?day:next))continue;
-      a.dataset.until=next+'T09:25';
-      a.textContent=next.slice(5).replace('-','/')+' 开盘 · '+(msg.includes('主组合')?'':'主组合 · ')+msg;
+    const legacy=article.querySelector('.rd-primary .prose>p.takeaway');
+    if(legacy&&legacy.textContent.startsWith('主策略')){
+      legacy.textContent=legacy.textContent.replace(/^主策略/,'原四策略组合');
     }
-    reset();window.addEventListener('pageshow',reset);document.addEventListener('visibilitychange',reset);
-    setInterval(reset,60000);
-  }).catch(()=>{});
+    const caption=pool.querySelector('.desk-label');
+    if(caption)caption.textContent='观察名单 · 不等于持仓';
+    const jump=document.createElement('button');
+    jump.type='button';jump.className='ys-pool-jump';
+    jump.textContent=session==='premarket'?'看今日观察仓 ↓':'看下一交易日观察仓 ↓';
+    jump.setAttribute('aria-controls',pool.id);
+    jump.onclick=()=>{pool.setAttribute('tabindex','-1');pool.focus({preventScroll:true});pool.scrollIntoView({block:'start'})};
+    const lead=article.querySelector('.rd-primary .prose>p');
+    if(lead&&!article.querySelector('.ys-pool-jump'))lead.after(jump);
+    // The signed 12/21 daily archive has earlier account destinations. Keep the issue intact.
+    for (const link of pool.querySelectorAll('a[href^="short-leader"]')){
+      const row=link.closest('p');
+      if(!row)continue;
+      if(session==='premarket'){
+        if(row.textContent.trim()===link.textContent.trim())row.remove();else link.remove();
+      }else{
+        row.dataset.leaderDay=article.dataset.date;
+        row.textContent='短线龙头只看今天收盘后选出的股票。';
+      }
+    }
+    // Same-day close can precede the independently published leader file.
+    // Render names in place only when the actual cutoff matches this article.
+    const panel=pool.querySelector('[data-leader-day]');
+    if(!panel || issue!=='close' || session!=='close' || !/^https?:$/.test(location.protocol))continue;
+    fetch('short-leader.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(doc=>{
+      const date=article.dataset.date, list=doc?.watchlist;
+      if(doc?.data_cutoff!==date||list?.date!==date||panel.dataset.leaderDay!==date||!Array.isArray(list.pool)||list.pool.length>40)return;
+      const sectors=new Set(), codes=new Set(), reps=[];
+      const taken=new Set([...pool.querySelectorAll('.wave .pick .code')].map(el=>el.textContent.trim()));
+      const details=document.createElement('details'), summary=document.createElement('summary');
+      let count=0;
+      for(const row of list.pool){
+        if(!/^\d{6}$/.test(row.code)||codes.has(row.code)||typeof row.name!=='string'||row.name.length>16||
+           typeof row.sector!=='string'||row.sector.length>24||typeof row.kind!=='string'||row.kind.length>10)return;
+        codes.add(row.code);
+        if(taken.has(row.code))continue;
+        const t=document.createElement('div');
+        t.textContent=row.name+'　'+row.sector+' · '+row.kind;
+        details.append(t);count++;
+        if(row.sealed && !sectors.has(row.sector) && reps.length<3){
+          reps.push(row.name+'（'+row.sector+'）');sectors.add(row.sector);
+        }
+      }
+      const b=document.createElement('b');b.textContent='短线龙头';
+      panel.replaceChildren(b,document.createTextNode('　'+(reps.length?reps.join('、')+'。':'本批没有可单列的封板股。')));
+      if(count){
+        panel.append(document.createTextNode('只看率先触板的一只，下一根五分钟线开盘仍封板就放弃。模拟进入后，次日开盘退出。'));
+        details.className='ys-roster';summary.textContent='展开名单 · '+count+' 只';
+        details.prepend(summary);panel.after(details);
+      }
+    }).catch(()=>{});
+  }
+  update();
+  // Only a model with the same trading window may describe the current plan.
+  if(/^https?:$/.test(location.protocol)){
+    fetch('model.html',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(raw=>{
+      const sheet=new DOMParser().parseFromString(raw,'text/html');
+      const day=sheet.body.dataset.date, next=sheet.body.dataset.next;
+      const title=sheet.querySelector('[data-heading="plan"]')?.textContent.trim();
+      if(!day||!next||next<=day||!title||title.length>65)return;
+      for(const article of document.querySelectorAll('article.doc[data-date]')){
+        const morning=article.id==='premarket';
+        if(article.dataset.date!==(morning?next:day))continue;
+        const slot=article.querySelector('.rd-primary>.stock-pool .desk-label');
+        if(!slot)continue;
+        slot.textContent='主组合 · '+title;
+      }
+    }).catch(()=>{});
+  }
 })();

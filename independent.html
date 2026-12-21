@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>研盛 · 独立策略</title><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{--blue:#204eaa;--ink:#142b4c;--muted:#566b84;--rule:#dae3ef;--soft:#f0f5fc;--red:#b53e36;--gap:clamp(18px,3vw,44px)}
+body{background:#f5f7fb;color:var(--ink);margin:0;font:16px/1.7 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#122952;color:white}
+.mast,main,footer{width:min(calc(100% - 64px),1136px);margin:auto}
+.mast{display:flex;align-items:center;justify-content:space-between;min-height:62px}
+.mast>span{font-weight:800;font-size:21px;letter-spacing:2px}
+nav,.tabs,.choices,.numbers,.legend,.date,.heading,.charthead{display:flex;align-items:center}
+nav{gap:32px}
+a{color:inherit;text-decoration:none;white-space:nowrap}
+nav a{color:#dbe7ff;font-size:15px;line-height:58px;border-bottom:3px solid transparent}
+nav a:hover,nav [aria-current]{color:#fff;font-weight:700;border-color:#f8c477}
+.date,.stamp{font-size:14px;color:var(--muted);font-weight:550}
+.date{justify-content:space-between;margin:24px 0 3px;flex-wrap:wrap;gap:0 10px}
+.heading{gap:16px;margin:0 0 16px;flex-wrap:wrap}
+.heading>span,h2>span{font-weight:500;font-size:15px;color:var(--muted)}
+h1,h2,h3,b,summary,strong{font-weight:700}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:32px;letter-spacing:.02em;line-height:1.45}
+h2{font-size:21px;line-height:1.45;margin-bottom:15px}
+h2>span{margin-left:6px;color:var(--blue)}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:9px 0 0;text-wrap:pretty;overflow-wrap:anywhere}
+.lead{font-size:clamp(21px,2vw,26px);line-height:1.4;margin:0 0 9px;font-weight:700}
+main>.tabs{margin-bottom:14px}
+.tabs,.choices{flex-wrap:wrap;gap:5px}
+button{font:inherit;border:none;border-radius:5px;cursor:pointer;padding:7px 20px;color:var(--blue);background:#e7eef9;font-weight:600}
+button:hover{background:#d9e6fa}
+button[aria-pressed=true]{background:var(--blue);color:white}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #d99131;outline-offset:3px}
+[hidden]{display:none!important}
+.hero,.twin,.back,#history{background:white;border:1px solid var(--rule);margin:0 0 18px;border-radius:12px;padding:clamp(18px,2.35vw,30px)}
+.hero,.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.hero{align-items:center;border-top:3px solid #2e5dbc}
+.hero .numbers{margin-bottom:3px}
+.hero .chart{padding-left:var(--gap);border-left:1px solid var(--rule)}
+.numbers{padding:14px 0;margin:16px 0 9px;gap:5px;border-top:1px solid var(--rule)}
+.numbers>div{flex:1;min-width:0}
+.numbers b,.legend b{display:block;font-size:clamp(20px,1.85vw,25px);line-height:1.4}
+.numbers>div+div{padding-left:10px;border-left:1px solid var(--rule)}
+small,.muted,.foot,figcaption,.first,footer{font-size:14px;color:var(--muted);line-height:1.65}
+table small,article small{display:block;font-size:13px}
+.charthead,.legend{justify-content:space-between;gap:8px}
+.charthead{font-size:16px;flex-wrap:wrap}
+output{color:var(--blue);font-size:15px}
+canvas{display:block;width:100%;height:153px;touch-action:pan-y}
+input[type=range]{display:block;width:100%;accent-color:var(--blue);margin:0;cursor:pointer;height:28px}
+.first{display:none}
+figcaption{padding-top:3px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;text-align:right}
+th,td{padding:10px 5px;vertical-align:middle;white-space:nowrap}
+th{background:#eff4fa;color:var(--muted);font-weight:550;font-size:14px}
+td{border-bottom:1px solid #e6ebf3}
+th:first-child,td:first-child{text-align:left;padding-left:8px;white-space:normal;overflow-wrap:anywhere}
+th:last-child,td:last-child{padding-right:8px}
+td:first-child{font-weight:600}
+.up{color:var(--red)}
+.down{color:var(--blue)}
+article{margin:12px 0;padding:13px 0;border-top:1px solid var(--rule)}
+article strong{color:var(--blue);font-size:15px}
+summary{cursor:pointer;color:var(--blue);padding:13px 0;font-size:15px}
+details{border-top:1px solid var(--rule);margin-top:16px}
+details+details{margin-top:0}
+details[open]{padding-bottom:17px}
+.sources{margin:15px 0 9px}
+.sources td{padding-block:7px}
+.sources td:first-child{font-weight:500}
+.back>div>p,#history>p{max-width:60em}
+.stamp{margin-bottom:6px}
+#history .numbers,.back>.numbers{max-width:730px;margin:12px 0}
+#history h2{margin:0 0 18px}
+.choices{margin:0 0 15px}
+.choices button{font-size:14px;padding:6px 13px}
+.legend{max-width:700px}
+.legend span{color:var(--blue);display:block;font-size:15px}
+.legend span:nth-child(2){color:#b74335}
+.legend span:nth-child(3){color:#52637c}
+#line{height:clamp(190px,25vw,310px)}
+#history .foot{margin:4px 0 10px}
+footer{text-align:center;padding:5px 0 32px}
+@media(max-width:960px){
+ .mast,main,footer{width:min(calc(100% - 36px),720px)}
+ .hero,.twin{grid-template-columns:minmax(0,1fr);gap:20px}
+ .hero .chart,.twin>div+div,.twin>.chart{border:0;border-top:1px solid var(--rule);padding:18px 0 0}
+ canvas{height:178px}
+}
+@media(max-width:580px){
+ body{font-size:15px}
+ .mast,main,footer{width:calc(100% - 24px)}
+ .mast{min-height:50px}.mast>span{font-size:18px}
+ nav{gap:15px}nav a{font-size:13px;line-height:47px}
+ .date,.stamp{font-size:12px}.date{margin-top:14px}
+ .heading{gap:7px;margin-bottom:10px}.heading>span,h2>span{font-size:13px}
+ h1{font-size:26px}h2,.lead{font-size:19px}h3{font-size:16px}
+ button{padding:6px 18px;font-size:14px}
+ .hero,.twin,.back,#history{padding:16px 13px;border-radius:9px;margin-bottom:12px}
+ .hero{gap:12px}
+ .numbers{padding:10px 0 4px;gap:3px;margin-top:12px}
+ .numbers>div+div{padding-left:7px}
+ .numbers b,.legend b{font-size:clamp(16px,4.9vw,20px)}
+ .legend span,.charthead output,.muted,figcaption,.foot,small,footer{font-size:13px}
+ .charthead{font-size:15px}
+ canvas{height:149px}
+ td,th{padding:9px 3px;font-size:13px}
+ td:first-child,th:first-child{padding-left:3px}
+ td:last-child,th:last-child{padding-right:3px}
+ .holds th{font-size:12px}
+ table small{font-size:12px}
+ table.holds td:first-child{max-width:5.6em}
+ .choices button{padding:6px 9px;font-size:13px}
+ .choices{gap:4px}
+}
+@media(max-width:360px){
+ nav{gap:10px} .mast>span{font-size:16px}
+ .numbers small,th,.holds td,.charthead output{font-size:12px}
+ table.holds td,table.holds th{padding-inline:1px}
+ table.holds th:nth-child(4){white-space:normal}
+ .date{font-size:11px}
+ .heading>span{font-size:12px}
+ .hero,.twin,.back,#history{padding-inline:10px}
+}
+
+.idle th:nth-child(2),.idle td:nth-child(2){text-align:left;white-space:normal}.idle td:nth-child(2){color:#465c76}
+@media(max-width:370px){.idle td:nth-child(2){font-size:12px}}
+
+.chart:has(.first) canvas{height:102px}
+</style></head><body data-date="2026-12-21" data-next="2026-12-22">
+<header><div class="mast"><span>研盛</span><nav aria-label="研究栏目"><a href="today.html">今日研究</a><a href="model.html">主组合</a><a aria-current="page" href="independent.html">独立策略</a></nav></div></header>
+<main><div class="date">模拟研究　/　2026-12-21 收盘<span id="time">下一交易日 2026-12-22</span></div>
+<div class="heading"><h1>独立策略</h1><span>分别记账，不占主组合仓位</span></div><div class="tabs" role="group" aria-label="选择独立策略"><button type="button" aria-pressed="true" aria-controls="wave">二波</button><button type="button" aria-pressed="false" aria-controls="leader">短线龙头</button></div><div id="wave" class="account"><div class="hero"><div><h2 class="lead">二波 · 3 只持仓</h2><p>12-21 模拟买入 3 只，退出 2 只。下一开盘有 2 只预留。</p><div class="numbers"><div><small>模拟净值</small><b>1.0340</b></div><div><small>当日变化</small><b>+3.36%</b></div><div><small>收盘仓位</small><b>58.02%</b></div></div><p class="muted">第一波上涨后缩量回调，再放量收复前一日高点，才进入下一开盘观察。</p></div><figure class="chart" data-dots="[[&quot;2026-12-14&quot;,1.0],[&quot;2026-12-15&quot;,1.000966583754],[&quot;2026-12-16&quot;,0.990539864515],[&quot;2026-12-17&quot;,0.993158964061],[&quot;2026-12-18&quot;,1.000436470766],[&quot;2026-12-21&quot;,1.034006064929]]" data-cut="5"><div class="charthead"><b>二波模拟净值</b><output>2026-12-21　1.0340</output></div><canvas role="img" aria-label="二波模拟净值，2026-12-14 至 2026-12-21，末值 1.0340"></canvas><input type="range" aria-label="查看二波模拟净值各日净值" min="0" max="5" value="5"><figcaption>虚线为已记成交回放。12 月 21 日收盘开始留存，后续按相同规则逐日更新。</figcaption></figure></div><section class="twin"><div><h2>模拟持仓 <span></span></h2><table class="holds"><thead><tr><th scope="col">股票</th><th scope="col">进入价</th><th scope="col">收盘价</th><th scope="col">止损 / 止盈</th><th scope="col">仓位</th></tr></thead><tbody><tr><td><b>新特电气</b><small>301120</small></td><td>13.50<small>12-21 开盘</small></td><td>13.85<small class="up">+2.59%</small></td><td>13.095<small>14.310</small></td><td>19.7%</td></tr><tr><td><b>双杰电气</b><small>300444</small></td><td>7.77<small>12-21 开盘</small></td><td>7.85<small class="up">+1.03%</small></td><td>7.537<small>8.236</small></td><td>19.4%</td></tr><tr><td><b>华东数控</b><small>002248</small></td><td>10.64<small>12-21 开盘</small></td><td>10.48<small class="down">−1.50%</small></td><td>10.321<small>11.278</small></td><td>18.9%</td></tr></tbody></table><p class="muted">价格均为元，收盘价下方为未扣费的浮动盈亏。止损在上，止盈在下。</p><h3>12-22 开盘观察</h3><p>双环传动、雷赛智能。已预留，尚未成交。</p><p>只按下一交易日有效开盘价模拟。遇 ST、停牌、涨跌停或缺价就放弃。买入当天不卖，次日先看开盘，再看 −3% 止损、+6% 止盈，均未触及按收盘退出。跌停卖不出就顺延。</p></div><div><h2>当日退出</h2><table class=""><thead><tr><th scope="col">股票</th><th scope="col">进入价</th><th scope="col">退出价</th><th scope="col">净收益</th></tr></thead><tbody><tr><td><b>粤宏远Ａ</b><small>000573</small></td><td>4.94<small>12-18</small></td><td>5.580<small>12-21 止盈</small></td><td><b class="up">+12.76%</b></td></tr><tr><td><b>新疆火炬</b><small>603080</small></td><td>29.76<small>12-18</small></td><td>31.546<small>12-21 止盈</small></td><td><b class="up">+5.80%</b></td></tr></tbody></table><details><summary>此前退出 · 最近 6 笔</summary><table class=""><thead><tr><th scope="col">股票</th><th scope="col">进入价</th><th scope="col">退出价</th><th scope="col">净收益</th></tr></thead><tbody><tr><td><b>华辰装备</b><small>300809</small></td><td>22.45<small>12-17</small></td><td>22.100<small>12-18 到期</small></td><td><b class="down">−1.76%</b></td></tr><tr><td><b>菲沃泰</b><small>688371</small></td><td>21.60<small>12-16</small></td><td>20.840<small>12-17 止损</small></td><td><b class="down">−3.72%</b></td></tr><tr><td><b>伟创电气</b><small>688698</small></td><td>47.03<small>12-16</small></td><td>49.852<small>12-17 止盈</small></td><td><b class="up">+5.80%</b></td></tr><tr><td><b>鹿山新材</b><small>603051</small></td><td>29.15<small>12-15</small></td><td>28.275<small>12-16 止损</small></td><td><b class="down">−3.20%</b></td></tr><tr><td><b>中电鑫龙</b><small>002298</small></td><td>8.29<small>12-15</small></td><td>7.770<small>12-16 止损</small></td><td><b class="down">−6.47%</b></td></tr><tr><td><b>艾芬达</b><small>301575</small></td><td>31.34<small>12-15</small></td><td>33.220<small>12-16 止盈</small></td><td><b class="up">+5.80%</b></td></tr></tbody></table></details><details><summary>每一笔如何计入净值</summary><p>账户分五席。每笔最多用昨收净值的五分之一，也不超过昨收现金平分给空席的金额。空席留现金，当日卖出的钱次日才能用。按模拟份额计，不考虑整手和冲击成本。</p><p>持仓按收盘估值，退出时一次扣往返 0.20%。同时触及止损与止盈而无法确认先后时按止损算。2026-12-14 从 1 起算，12-21 及以前为首次核算时按已记录模拟成交还原。</p></details></div></section><section class="back"><div class="stamp">历史回测 · 2023-01-03 至 2026-12-11</div><h2>缩量回调后的次日开盘</h2><div class="numbers"><div><small>已结束</small><b>1402 笔</b></div><div><small>历史胜率</small><b>38.52%</b></div><div><small>平均单笔净收益</small><b>−0.48%</b></div></div><p>这段样本中，平均每笔亏损 0.48%。往返成本 0.20%，另有 5 笔未结，已结束交易中 1 笔有行情缺口。按历史日线逐笔检验，行业归属和实际成交深度有限，未与上方模拟净值拼接。</p></section></div><div id="leader" class="account"><div class="hero"><div><h2 class="lead">短线龙头 · 空仓</h2><p>12-21 有 3 只触板。康强电子、大众交通更早触板，但都没排到各自行业第一。09:45 确认新疆火炬在本行业率先触板，下一根五分钟线开盘仍在涨停价，放弃。</p><div class="numbers"><div><small>已结算净值</small><b>0.9871</b></div><div><small>已结束</small><b>2 笔</b></div><div><small>单笔仓位</small><b>30%</b></div></div><p class="muted">只从前一天的名单中选股，先按全行业比较触板次序。没有成交就不换股。</p></div><figure class="chart" data-dots="[[&quot;2026-12-10&quot;,1.0],[&quot;2026-12-11&quot;,0.9879],[&quot;2026-12-14&quot;,0.9871]]" data-cut="0"><div class="charthead"><b>龙头模拟净值</b><output>2026-12-14　0.9871</output></div><canvas role="img" aria-label="龙头模拟净值，2026-12-10 至 2026-12-14，末值 0.9871"></canvas><input type="range" aria-label="查看龙头模拟净值各日净值" min="0" max="2" value="2"><figcaption>起点为模拟初始值。此后只画已结算记录。最近一次结算 2026-12-14。</figcaption></figure></div><section class="twin"><div><h2>模拟持仓 <span>空仓</span></h2><p>当前没有短线龙头持仓。</p><p>按收盘涨停家数选出三个板块。只跟踪名单中各自板块最先触板的股票，再选其中最早的一只。等这五分钟结束，下一根开盘仍封板就放弃。模拟成交后，次日首根五分钟线开盘退出。</p><details><summary>12-22 观察名单 · 40 只</summary><table class=""><thead><tr><th scope="col">股票</th><th scope="col">板块</th><th scope="col">形态</th><th scope="col">收盘价</th></tr></thead><tbody><tr><td><b>声迅股份</b><small>003004</small></td><td>计算机</td><td>首板</td><td>44.32</td></tr><tr><td><b>新炬网络</b><small>605398</small></td><td>计算机</td><td>首板</td><td>23.03</td></tr><tr><td><b>中新赛克</b><small>002912</small></td><td>计算机</td><td>首板</td><td>23.93</td></tr><tr><td><b>吉大正元</b><small>003029</small></td><td>计算机</td><td>首板</td><td>23.67</td></tr><tr><td><b>信雅达</b><small>600571</small></td><td>计算机</td><td>首板</td><td>11.14</td></tr><tr><td><b>高伟达</b><small>300465</small></td><td>计算机</td><td>首板</td><td>11.80</td></tr><tr><td><b>格尔软件</b><small>603232</small></td><td>计算机</td><td>首板</td><td>23.01</td></tr><tr><td><b>安恒信息</b><small>688023</small></td><td>计算机</td><td>首板</td><td>55.66</td></tr><tr><td><b>亚信集团</b><small>688225</small></td><td>计算机</td><td>首板</td><td>17.86</td></tr><tr><td><b>天融信</b><small>002212</small></td><td>计算机</td><td>首板</td><td>7.55</td></tr><tr><td><b>三未信安</b><small>688489</small></td><td>计算机</td><td>首板</td><td>55.80</td></tr><tr><td><b>金证股份</b><small>600446</small></td><td>计算机</td><td>首板</td><td>10.26</td></tr><tr><td><b>浙大网新</b><small>600797</small></td><td>计算机</td><td>首板</td><td>9.45</td></tr><tr><td><b>泛微网络</b><small>603039</small></td><td>计算机</td><td>首板</td><td>34.62</td></tr><tr><td><b>力鼎光电</b><small>605118</small></td><td>计算机</td><td>首板</td><td>26.63</td></tr><tr><td><b>宇环数控</b><small>002903</small></td><td>机械设备</td><td>首板</td><td>21.26</td></tr><tr><td><b>威派格</b><small>603956</small></td><td>机械设备</td><td>首板</td><td>7.66</td></tr><tr><td><b>中重科技</b><small>603135</small></td><td>机械设备</td><td>首板</td><td>9.72</td></tr><tr><td><b>慈星股份</b><small>300307</small></td><td>机械设备</td><td>首板</td><td>9.92</td></tr><tr><td><b>利欧股份</b><small>002131</small></td><td>机械设备</td><td>首板</td><td>4.35</td></tr><tr><td><b>浙海德曼</b><small>688577</small></td><td>机械设备</td><td>炸板</td><td>51.43</td></tr><tr><td><b>力聚热能</b><small>603391</small></td><td>机械设备</td><td>观察</td><td>60.19</td></tr><tr><td><b>北自科技</b><small>603082</small></td><td>机械设备</td><td>观察</td><td>35.45</td></tr><tr><td><b>华之杰</b><small>603400</small></td><td>机械设备</td><td>观察</td><td>40.25</td></tr><tr><td><b>国仪公司-U</b><small>688828</small></td><td>机械设备</td><td>观察</td><td>64.37</td></tr><tr><td><b>丰光精密</b><small>920510</small></td><td>机械设备</td><td>观察</td><td>19.40</td></tr><tr><td><b>哈空调</b><small>600202</small></td><td>机械设备</td><td>观察</td><td>4.79</td></tr><tr><td><b>鸿仕达</b><small>920125</small></td><td>机械设备</td><td>观察</td><td>84.84</td></tr><tr><td><b>万讯自控</b><small>300112</small></td><td>机械设备</td><td>观察</td><td>7.28</td></tr><tr><td><b>邵阳液压</b><small>301079</small></td><td>机械设备</td><td>观察</td><td>27.73</td></tr><tr><td><b>润达医疗</b><small>603108</small></td><td>医药生物</td><td>首板</td><td>8.05</td></tr><tr><td><b>海翔药业</b><small>002099</small></td><td>医药生物</td><td>首板</td><td>6.44</td></tr><tr><td><b>百普赛斯</b><small>301080</small></td><td>医药生物</td><td>首板</td><td>88.34</td></tr><tr><td><b>众生药业</b><small>002317</small></td><td>医药生物</td><td>首板</td><td>22.26</td></tr><tr><td><b>九安医疗</b><small>002432</small></td><td>医药生物</td><td>首板</td><td>69.85</td></tr><tr><td><b>天圣制药</b><small>002872</small></td><td>医药生物</td><td>观察</td><td>7.28</td></tr><tr><td><b>信诺维</b><small>688837</small></td><td>医药生物</td><td>观察</td><td>33.00</td></tr><tr><td><b>爱朋医疗</b><small>300753</small></td><td>医药生物</td><td>观察</td><td>18.32</td></tr><tr><td><b>万邦医药</b><small>301520</small></td><td>医药生物</td><td>观察</td><td>47.66</td></tr><tr><td><b>拓新药业</b><small>301089</small></td><td>医药生物</td><td>观察</td><td>20.62</td></tr></tbody></table></details></div><div><h2>最近已结算交易</h2><table class=""><thead><tr><th scope="col">股票</th><th scope="col">进入价</th><th scope="col">退出价</th><th scope="col">净收益</th></tr></thead><tbody><tr><td><b>冰山冷热</b><small>000530</small></td><td>12.82<small>12-11</small></td><td>12.81<small>12-14</small></td><td><b class="down">−0.28%</b></td></tr><tr><td><b>海洋王</b><small>002724</small></td><td>11.48<small>12-10</small></td><td>11.04<small>12-11</small></td><td><b class="down">−4.03%</b></td></tr></tbody></table><p class="muted">模拟以单笔三成仓位计算，表中净收益为个股口径。观察名单不计入净值。</p></div></section><section class="back twin"><div><div class="stamp">历史回测 · 2023-01-03 至 2026-12-10</div><h2>最早触板的个股表现如何</h2><div class="numbers"><div><small>已结束</small><b>183 笔</b></div><div><small>历史胜率</small><b>40.98%</b></div><div><small>平均单笔净收益</small><b>−2.09%</b></div></div><p>历史最大回撤 −73.31%。样本内 · 缺板块触板分钟线跳过 7 日 · 次日开盘缺失或不一致剔除 4 条 · 双边 0.2%。</p><details><summary>历史回测的限制</summary><p class="muted">样本内诊断。只用前日池，按全板块首触时间排序。下一根开盘仍封板则放弃。历史流通市值用成交额和换手率近似，缺失排末。次一交易日首根五分钟开盘与日线交叉核对，不假设封板时排队成交，未按成交量限制订单规模，未计滑点、冲击及停牌跨日损益。缺数据会造成选择偏差。</p></details></div><figure class="chart" data-dots="[[&quot;2023-02-15&quot;,1.01005],[&quot;2023-02-20&quot;,0.99727],[&quot;2023-02-21&quot;,0.98386],[&quot;2023-02-22&quot;,0.97962],[&quot;2023-03-06&quot;,0.96469],[&quot;2023-03-20&quot;,0.9645],[&quot;2023-03-29&quot;,0.93299],[&quot;2023-03-30&quot;,0.92289],[&quot;2023-04-03&quot;,0.92429],[&quot;2023-04-07&quot;,0.95186],[&quot;2023-04-17&quot;,0.96539],[&quot;2023-04-18&quot;,0.95033],[&quot;2023-04-26&quot;,0.96289],[&quot;2023-05-08&quot;,0.97677],[&quot;2023-05-18&quot;,0.95794],[&quot;2023-05-25&quot;,0.95769],[&quot;2023-06-07&quot;,0.97832],[&quot;2023-06-29&quot;,0.964],[&quot;2023-07-10&quot;,0.94673],[&quot;2023-07-18&quot;,0.92825],[&quot;2023-07-19&quot;,0.90637],[&quot;2023-07-21&quot;,0.88454],[&quot;2023-07-28&quot;,0.90784],[&quot;2023-08-01&quot;,0.87523],[&quot;2023-08-02&quot;,0.83812],[&quot;2023-08-07&quot;,0.84454],[&quot;2023-08-10&quot;,0.85555],[&quot;2023-08-15&quot;,0.84218],[&quot;2023-08-22&quot;,0.8484],[&quot;2023-08-28&quot;,0.86168],[&quot;2023-09-01&quot;,0.8415],[&quot;2023-09-13&quot;,0.85573],[&quot;2023-09-14&quot;,0.8558],[&quot;2023-09-15&quot;,0.87891],[&quot;2023-09-21&quot;,0.88563],[&quot;2023-10-16&quot;,0.85876],[&quot;2023-10-25&quot;,0.83813],[&quot;2023-10-31&quot;,0.82311],[&quot;2023-11-01&quot;,0.79776],[&quot;2023-11-07&quot;,0.79759],[&quot;2023-11-09&quot;,0.76369],[&quot;2023-11-14&quot;,0.793],[&quot;2023-11-17&quot;,0.80494],[&quot;2023-11-22&quot;,0.81191],[&quot;2023-11-23&quot;,0.75429],[&quot;2023-11-24&quot;,0.75698],[&quot;2023-12-01&quot;,0.72408],[&quot;2023-12-05&quot;,0.69487],[&quot;2023-12-06&quot;,0.68109],[&quot;2023-12-19&quot;,0.65627],[&quot;2023-12-21&quot;,0.63177],[&quot;2023-12-27&quot;,0.64039],[&quot;2024-01-10&quot;,0.60346],[&quot;2024-01-12&quot;,0.58939],[&quot;2024-01-15&quot;,0.59614],[&quot;2024-01-23&quot;,0.60592],[&quot;2024-02-01&quot;,0.62266],[&quot;2024-02-08&quot;,0.64503],[&quot;2024-03-01&quot;,0.63799],[&quot;2024-03-07&quot;,0.6141],[&quot;2024-03-20&quot;,0.6175],[&quot;2024-03-22&quot;,0.58327],[&quot;2024-03-27&quot;,0.55532],[&quot;2024-03-29&quot;,0.54605],[&quot;2024-04-08&quot;,0.54907],[&quot;2024-04-18&quot;,0.54402],[&quot;2024-05-06&quot;,0.57128],[&quot;2024-05-08&quot;,0.5708],[&quot;2024-05-15&quot;,0.53699],[&quot;2024-05-30&quot;,0.52381],[&quot;2024-06-11&quot;,0.52009],[&quot;2024-06-13&quot;,0.52184],[&quot;2024-07-26&quot;,0.52693],[&quot;2024-08-19&quot;,0.52067],[&quot;2024-09-02&quot;,0.51952],[&quot;2024-09-05&quot;,0.52132],[&quot;2024-09-13&quot;,0.52313],[&quot;2024-10-08&quot;,0.52405],[&quot;2024-10-14&quot;,0.51188],[&quot;2024-10-16&quot;,0.49857],[&quot;2024-10-17&quot;,0.48032],[&quot;2024-10-18&quot;,0.47319],[&quot;2024-10-25&quot;,0.48116],[&quot;2024-10-28&quot;,0.4943],[&quot;2024-11-14&quot;,0.47835],[&quot;2024-11-15&quot;,0.49363],[&quot;2024-11-20&quot;,0.50263],[&quot;2024-11-21&quot;,0.49575],[&quot;2024-11-27&quot;,0.49112],[&quot;2024-12-09&quot;,0.49609],[&quot;2024-12-10&quot;,0.49098],[&quot;2024-12-12&quot;,0.49901],[&quot;2024-12-19&quot;,0.5067],[&quot;2025-01-03&quot;,0.50363],[&quot;2025-01-08&quot;,0.50262],[&quot;2025-01-23&quot;,0.48277],[&quot;2025-01-27&quot;,0.48092],[&quot;2025-02-13&quot;,0.47257],[&quot;2025-02-14&quot;,0.4638],[&quot;2025-02-17&quot;,0.45151],[&quot;2025-03-11&quot;,0.45425],[&quot;2025-03-27&quot;,0.44684],[&quot;2025-04-02&quot;,0.45076],[&quot;2025-04-09&quot;,0.42697],[&quot;2025-04-10&quot;,0.41765],[&quot;2025-04-16&quot;,0.40872],[&quot;2025-04-22&quot;,0.39089],[&quot;2025-04-24&quot;,0.38576],[&quot;2025-05-09&quot;,0.38077],[&quot;2025-05-19&quot;,0.38988],[&quot;2025-05-29&quot;,0.39214],[&quot;2025-06-10&quot;,0.39357],[&quot;2025-06-12&quot;,0.39771],[&quot;2025-06-20&quot;,0.39003],[&quot;2025-06-27&quot;,0.38092],[&quot;2025-07-28&quot;,0.37548],[&quot;2025-08-05&quot;,0.38223],[&quot;2025-08-11&quot;,0.37873],[&quot;2025-08-20&quot;,0.37443],[&quot;2025-08-25&quot;,0.36402],[&quot;2025-08-26&quot;,0.35431],[&quot;2025-08-28&quot;,0.34984],[&quot;2025-09-04&quot;,0.33594],[&quot;2025-09-08&quot;,0.32693],[&quot;2025-09-10&quot;,0.33859],[&quot;2025-09-18&quot;,0.34673],[&quot;2025-09-30&quot;,0.35044],[&quot;2025-10-13&quot;,0.35585],[&quot;2025-10-21&quot;,0.36225],[&quot;2025-10-24&quot;,0.35688],[&quot;2025-10-28&quot;,0.35195],[&quot;2025-11-21&quot;,0.34499],[&quot;2025-11-24&quot;,0.34082],[&quot;2025-11-25&quot;,0.33986],[&quot;2025-12-04&quot;,0.34547],[&quot;2025-12-05&quot;,0.34931],[&quot;2025-12-16&quot;,0.34936],[&quot;2025-12-19&quot;,0.33424],[&quot;2025-12-30&quot;,0.34226],[&quot;2026-01-16&quot;,0.354],[&quot;2026-01-19&quot;,0.35123],[&quot;2026-01-27&quot;,0.34827],[&quot;2026-01-28&quot;,0.34966],[&quot;2026-01-30&quot;,0.33134],[&quot;2026-02-04&quot;,0.33331],[&quot;2026-02-12&quot;,0.33331],[&quot;2026-02-25&quot;,0.33328],[&quot;2026-03-02&quot;,0.33322],[&quot;2026-03-04&quot;,0.33993],[&quot;2026-03-25&quot;,0.34305],[&quot;2026-03-27&quot;,0.35337],[&quot;2026-04-03&quot;,0.34639],[&quot;2026-04-09&quot;,0.34222],[&quot;2026-05-14&quot;,0.33142],[&quot;2026-05-21&quot;,0.33595],[&quot;2026-05-29&quot;,0.3212],[&quot;2026-06-01&quot;,0.32715],[&quot;2026-06-05&quot;,0.31776],[&quot;2026-06-11&quot;,0.33051],[&quot;2026-07-14&quot;,0.32748],[&quot;2026-07-28&quot;,0.32647],[&quot;2026-08-04&quot;,0.33247],[&quot;2026-08-11&quot;,0.32575],[&quot;2026-08-25&quot;,0.33101],[&quot;2026-09-02&quot;,0.32095],[&quot;2026-09-04&quot;,0.31456],[&quot;2026-09-08&quot;,0.31293],[&quot;2026-09-10&quot;,0.29721],[&quot;2026-09-16&quot;,0.29232],[&quot;2026-09-17&quot;,0.28786],[&quot;2026-09-24&quot;,0.28298],[&quot;2026-10-22&quot;,0.26961],[&quot;2026-10-27&quot;,0.27484],[&quot;2026-11-02&quot;,0.28212],[&quot;2026-11-05&quot;,0.27863],[&quot;2026-11-09&quot;,0.27439],[&quot;2026-11-10&quot;,0.28031],[&quot;2026-11-13&quot;,0.29003],[&quot;2026-11-16&quot;,0.2866],[&quot;2026-11-17&quot;,0.28411],[&quot;2026-11-26&quot;,0.29569],[&quot;2026-11-30&quot;,0.29671],[&quot;2026-12-07&quot;,0.30155]]" data-cut="0"><div class="charthead"><b>龙头历史回测净值</b><output>2026-12-07　0.3015</output></div><canvas role="img" aria-label="龙头历史回测净值，2023-02-15 至 2026-12-07，末值 0.3015"></canvas><input type="range" aria-label="查看龙头历史回测净值各日净值" min="0" max="182" value="182"><figcaption>历史样本单独统计，与当前模拟分开。</figcaption></figure></section></div></main><footer>公开模拟仅供研究。历史结果不代表未来表现，不构成投资建议。</footer>
+<script>(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const all = s => [...document.querySelectorAll(s)];
+  const session = new URLSearchParams(location.search).get('session');
+  if (['premarket','close'].includes(session)) {
+    for (const a of all('nav a')) a.href = a.getAttribute('href') + '?session=' + session;
+  }
+  function freshness() {
+    const stamp = new Date(Date.now()+28800000).toISOString().slice(0,16);
+    const due = document.body.dataset.next;
+    $('#time').textContent = stamp >= due+'T09:25' ? due+' 开盘计划回看' : '下一交易日 '+due;
+  }
+  freshness();
+  window.addEventListener('pageshow',freshness);
+  document.addEventListener('visibilitychange',freshness);
+  setInterval(freshness,60000);
+
+  // Keep each observation on its actual session. Do not manufacture flat forward days.
+  const drawings = [];
+  function paint(canvas, days, series, k, cut, pct) {
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.max(1,window.devicePixelRatio || 1);
+    canvas.width = Math.round(width*ratio);
+    canvas.height = Math.round(height*ratio);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(ratio,ratio);
+    const values = series.flat(), baseline = pct?0:1, n = days.length;
+    const min = Math.min(baseline,...values), max = Math.max(baseline,...values);
+    const pad = Math.max((max-min)*.10,pct?.02:.0005);
+    const lo=min-pad, hi=max+pad;
+    const L = pct?46:48, R=width-13, T=15, B=height-27;
+    const X = i => n===1?(L+R)/2:L+(R-L)*i/(n-1);
+    const Y = v => T+(hi-v)*(B-T)/(hi-lo);
+    function path(pts,color,w=1,dash=[]) {
+      ctx.beginPath();ctx.setLineDash(dash);ctx.lineWidth=w;ctx.strokeStyle=color;
+      pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+      ctx.stroke();ctx.setLineDash([]);
+    }
+    ctx.font='11px Arial';ctx.textAlign='right';ctx.fillStyle='#5a6d86';
+    const fmt = v=>pct?(v.toFixed(max-min>20?0:1)+'%'):v.toFixed(max-min<.011?4:3);
+    let ticks = n===1?[baseline]:[max,baseline,min];
+    if(pct&&max-min>160){ for(let tick=100;tick<max;tick+=100)ticks.push(tick); }
+    if (n>1 && (min===baseline||max===baseline)) ticks.push((max+min)/2);
+    const used=[];
+    for(const v of [...new Set(ticks)]) {
+      const y=Y(v);
+      if(used.some(v=>Math.abs(y-v)<14)) continue;
+      used.push(y);
+      path([[L,y],[R,y]],v===baseline?'#aebed5':'#e1e8f3');
+      ctx.fillText(fmt(v),L-6,y+4);
+    }
+    const dates = n>6? (width>540?5:3) : (width>390?n:Math.min(n,3));
+    for(let d=0;d<dates;d++){
+      const i=dates===1?0:Math.round((n-1)*d/(dates-1));
+      ctx.textAlign=dates===1?'center':!d?'left':d===dates-1?'right':'center';
+      const stamp=days[i];
+      ctx.fillText(days[0].slice(0,4)!==days[n-1].slice(0,4)?stamp.slice(0,7):stamp.slice(5),X(i),height-5);
+    }
+    if(n>1) path([[X(k),T],[X(k),B]],'#b6c7e0',1,[3,3]);
+    const colors = ['#2457b2','#b74335','#7687a2'];
+    for(let s=series.length-1;s>=0;s--){
+      const vals=series[s], points=vals.map((v,i)=>[X(i),Y(v)]);
+      if(cut>0) path(points.slice(0,cut+1),'#5b7fb2',2,[5,3]);
+      path(points.slice(cut),colors[s],s?1.55:2.4);
+      for(let i=0;i<n;i++) {
+        if(i!==k&&n>18&&i!==cut) continue;
+        ctx.fillStyle=i<cut?'#6585b2':colors[s];
+        ctx.beginPath();ctx.arc(X(i),Y(vals[i]),i===k?4.6:2.6,0,Math.PI*2);ctx.fill();
+      }
+    }
+    canvas.fromX = mouse => {
+      const x=mouse.clientX-canvas.getBoundingClientRect().left;
+      return Math.max(0,Math.min(n-1,Math.round((x-L)/(R-L)*(n-1))));
+    };
+  }
+  function bind(canvas,range,draw) {
+    drawings.push(draw);
+    if(!range)return;
+    range.oninput=draw;
+    function point(e) {
+      if(!canvas.fromX)return;
+      range.value=canvas.fromX(e);draw();
+    }
+    canvas.onpointerdown=point;
+    canvas.onpointermove=e=>{if(e.buttons===1)point(e)};
+  }
+  for(const chart of all('.chart')) {
+    const points = JSON.parse(chart.dataset.dots);
+    const days = points.map(p=>p[0]), values=points.map(p=>p[1]);
+    const canvas=chart.querySelector('canvas'),range=chart.querySelector('input');
+    const draw=()=>{
+      if(!canvas.clientWidth)return;
+      const i = Number(range?.value || 0);
+      paint(canvas, days,[values],i,Number(chart.dataset.cut),false);
+      const txt = days[i]+'　'+values[i].toFixed(4);
+      chart.querySelector('output').textContent=txt;
+      if(range)range.setAttribute('aria-valuetext',txt);
+    };
+    bind(canvas,range,draw);
+  }
+  if($('#past')) {
+    const [days,...series]=JSON.parse($('#past').textContent);
+    const windows=[['2020','2026-11-27'],['2021','2021-12-31'],['2022-04-27','2022-06-30'],['2026','2026-06-30'],['2026-07','2026-11-27']];
+    const buttons=all('.choices button'), bar=$('#tracker'),line=$('#line');
+    let dates,changes;
+    function draw(){
+      const k=Number(bar.value);
+      paint(line,dates,changes,k,0,true);
+      all('.legend b').forEach((b,j)=>{
+        const v=changes[j][k];
+        b.textContent=(v>0?'+':'')+v.toFixed(2)+'%';
+      });
+      const caption=dates[0]+' 至 '+dates[k]+'　累计涨跌幅';
+      $('#asof').textContent=caption;bar.setAttribute('aria-valuetext',caption);
+    }
+    function select(i){
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+      const [s,e]=windows[i], a=days.findIndex(x=>x>=s), z=days.findLastIndex(x=>x<=e);
+      dates=days.slice(a,z+1);
+      changes=series.map(v=>v.slice(a,z+1).map(x=>100*(x/(a?v[a-1]:1)-1)));
+      bar.min=0;bar.max=dates.length-1;bar.value=bar.max;draw();
+    }
+    buttons.forEach((b,i)=>b.onclick=()=>select(i));
+    bind(line,bar,draw);select(0);
+  }
+  const redraw=()=>drawings.forEach(fn=>fn());
+  const tabs = all('.tabs button');
+  function chooseAccount(){
+    const id=location.hash==='#leader'?'leader':'wave';
+    for (const b of tabs) {
+      const key=b.getAttribute('aria-controls');
+      b.setAttribute('aria-pressed',id===key);
+      document.getElementById(key).hidden=id!==key;
+    }
+    redraw();
+  }
+  for(const b of tabs)b.onclick=()=>{
+    history.replaceState(null,'','#'+b.getAttribute('aria-controls'));chooseAccount();
+  };
+  chooseAccount();
+  window.addEventListener('hashchange',chooseAccount);
+  window.addEventListener('resize',redraw);
+  if(document.fonts) document.fonts.ready.then(redraw);
+})();
+</script></body></html>
