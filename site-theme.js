@@ -1,3 +1,46 @@
+;(()=>{
+ if(window.YANSHENG_HISTORICAL!==false)return;
+ const repair = () => {
+  const main=document.querySelector('.frame>main');
+  if(!main)return;
+  // The original 06:57 issue contains unclosed emphasis. HTML formatting
+  // reconstruction also wrapped labels and values in the adjacent close tab.
+  if(window.YANSHENG_RELEASE==='b45faa6fb9253a25d0a48b21'){
+   for(const b of main.querySelectorAll('article#close[data-date="2026-12-18"] strong:not([class]),.stock-pool strong:not([class]),.rd-lab strong strong:not([class])'))b.replaceWith(...b.childNodes);
+  }
+  const old=main.querySelector('article#premarket[data-date="2026-12-21"] .rd-primary:not([data-correction])');
+  if(old && old.querySelector('.rd-title')?.textContent.trim()==='隔夜平台强制造弱，A股半导体资金回流仍要看量' && old.textContent.includes('6.7123') && old.textContent.includes('西安饮食八连板')){
+   const tpl=document.createElement('template');
+   tpl.innerHTML="<section class=\"rd-primary\" data-correction=\"93173f83cad0\">\n<div class=\"ys-copy\">\n<div class=\"rd-meta\">2026-12-21　/　盘前研究　·　<a href=\"#notice-1221\">盘中勘误 ↓</a></div>\n<div class=\"rd-title\" role=\"heading\" aria-level=\"1\">纳指涨了，半导体还缺成交量</div>\n<div class=\"prose\">\n<p class=\"lede\">美股上周五的涨幅集中在平台和终端，纳指涨 1.92%，费城半导体指数只涨了 0.14%，美光跌 6.22%。A 股这边，资金回到部分设备和材料股，中芯国际虽然收在 120 元上方，量比只有 0.77。</p>\n<p>盘前先看设备股能否跟上，再看电力的买盘能否从发电延伸到电网。主组合没有新增计划，独立二波另有三只开盘观察股。<a href=\"#pool-premarket\">查看观察池 ↓</a></p>\n<figure class=\"ys-bars\"><figcaption>上周五美股收盘　·　终端强，存储弱</figcaption>\n<div><span>特斯拉</span><i style=\"--bar:37%\"></i><b>+4.60%</b></div>\n<div><span>苹果</span><i style=\"--bar:22%\"></i><b>+2.75%</b></div>\n<div><span>纳斯达克</span><i style=\"--bar:15.4%\"></i><b>+1.92%</b></div>\n<div><span>费城半导体</span><i style=\"--bar:1.1%\"></i><b>+0.14%</b></div>\n<div class=\"fall\"><span>美光</span><i style=\"--bar:50%\"></i><b>−6.22%</b></div></figure>\n<div data-keep=\".macro\"></div>\n<p>美元走强时，进口设备的人民币成本可能上升，出口回款折算也会变化。不同公司的结算币种和套保安排不同，单看汇率无法推算利润。盘前没有同一时刻的在岸报价，不比较两地价差。</p>\n<details class=\"rd-more\"><summary>大宗商品 · 周末前最后一组报价</summary><p>北京时间 12 月 19 日，02:59 伦铜每吨 11,968.77 美元，05:59 纽约原油每桶 81.10 美元、纽约黄金每盎司 3,672.32 美元。以上是上周末的参考价。判断电网设备成本，还要看铜材采购和合同调价条款。</p></details>\n<h2 class=\"story-h\">周五的资金去了哪里</h2>\n<p>全 A 成交 13,564 亿元，1,631 家上涨，3,726 家下跌。市场评分从 69 分降到 55 分。指数趋势少了 6 分，市场广度少了 8 分。量价结构仍是 0 分，卖压与修复仍是 30 分。</p>\n<p>半导体材料和设备的主力净流入分别为 6.81 亿、6.24 亿元。电力为 11.58 亿元，板块有四只涨停。资金愿意提前布局个别方向，普遍放量还没出现。</p>\n<h2 class=\"story-h\">星球在谈什么，股价跟上了吗</h2>\n<p>存储芯片和智能体各新增 17 篇讨论，但此前关联的股票里，存储只有 4 家近三日上涨，智能体的 5 家都没涨。灵巧手方向成交放大，28 家里也只有 11 家上涨。热度相近，资金反应并不相同。</p>\n<div data-keep=\".focus-note\"></div>\n<div data-keep=\".rgheat\"></div>\n<p class=\"ys-note\">本期统计截至 06:43:36。话题由两组实收文本归类，篇数不代表逐篇研读或观点获证实。价格和成交额截至 12 月 18 日。</p>\n<h2 class=\"story-h\">三条主线，各看一个确认条件</h2>\n<h4 class=\"line-h\">半导体 · 中芯国际站上 120 元，还要看板块</h4>\n<p>中芯国际收 120.15 元，北方华创涨 1.66%，拓荆科技只涨 0.29%。康强电子、诚邦股份和至纯科技三只涨停。设备和材料的资金回流值得跟踪，成交量仍是关键。</p>\n<p class=\"ys-if\">盘前条件是中芯国际放量站稳 120 元，且半导体涨停达到 3 家。若高开后缩量回落、仍在 120 元下方，就降低预期。</p>\n<h4 class=\"line-h\">电力 · 发电股领涨，电网设备要接得住</h4>\n<p>大连热电、华电辽能周五都是本轮首板。国电南瑞收 25.09 元，量比 0.78。若资金只集中在两只发电股，暂时看不到整条产业链走强的证据。</p>\n<p class=\"ys-if\">看电力资金能否连续第二日净流入，涨停能否扩散到板块中军。若资金转为净流出、领涨股开板，就下调判断。</p>\n<h4 class=\"line-h\">出行与消费 · 景区走强，白酒还需验证</h4>\n<p>旅游及景区板块涨 1.94%，凯撒旅业、峨眉山Ａ涨停。西安饮食属于酒店餐饮，周五也是首板。景区股上涨不能直接推导出白酒走强。</p>\n<p class=\"ys-if\">看贵州茅台能否放量站上 1,520 元，同时白酒板块走强。若缩量回落、同业没有跟上，仍以局部行情看待。</p>\n<p>机器人暂列候补。上周五北特科技跌停，恒立液压跌破 112 元。观察恒立能否收回 114 元、双环传动能否守住 45 元，以及拓普集团是否放量。</p>\n</div>\n<div data-keep=\".chain\"></div>\n<details id=\"notice-1221\" class=\"rd-more ys-errata\" open><summary>12 月 21 日盘中勘误　·　仅据早报截止前的资料</summary>\n<p>12 月 9 日美联储加息 25 个基点。6.7123 是离岸美元兑人民币报价。区间涨停次数曾被误写成连板，国光电器为三连板，大连热电、华电辽能、西安饮食和峨眉山Ａ均为本轮首板。另校正了行业归属和评分变化，撤下没有公告依据的交付日及未经逐篇核实的转述。</p>\n<p>早间名单和确认条件保持原样，没有加入开盘后的行情。<a href=\"report-2026-12-21-premarket-93173f83cad0.html\">查看 06:57 原刊（含上述误述）</a></p></details>\n<div class=\"endnote\">以上为盘前研究与模拟条件，实际成交以收盘核对为准。</div>\n</div>\n<div data-keep=\".stock-pool\"></div></section>";
+   const body=tpl.content.firstElementChild;
+   for(const slot of body.querySelectorAll('[data-keep]')){
+    const source=old.querySelector(slot.dataset.keep);
+    if(!source){slot.remove();continue}
+    const copy=source.cloneNode(true);
+    if(slot.dataset.keep==='.stock-pool'){
+     for(const b of copy.querySelectorAll('strong:not([class])'))b.replaceWith(...b.childNodes);
+    }
+    slot.replaceWith(copy);
+   }
+   old.replaceWith(body);
+  }
+  for(const col of main.querySelectorAll('.rd.news>.rd-primary:not(:has(>.ys-copy))')){
+   const pool=col.querySelector(':scope>.stock-pool');
+   if(!pool)continue;
+   const text=document.createElement('div');text.className='ys-copy';
+   for(const c of Array.from(col.children))if(c!==pool)text.append(c);
+   col.prepend(text);
+  }
+  for(const panel of main.querySelectorAll('.ys-copy+.stock-pool')){
+   if(panel.dataset.measured || !window.ResizeObserver)continue;
+   panel.dataset.measured='1';
+   new ResizeObserver(()=>panel.style.setProperty('--ys-h',panel.offsetHeight+'px')).observe(panel);
+  }
+ };
+ repair();
+ const frame=document.querySelector('.frame');
+ if(frame)new MutationObserver(repair).observe(frame,{childList:true});
+})();
 /* Self-drawn SVGs, no external assets. Text nodes are preserved verbatim. */
 (() => {
   'use strict';
@@ -157,7 +200,7 @@
   if(!/^https?:$/.test(location.protocol) || !links.length)return;
   function reset(){
     for(const [article,a] of links) if(a.dataset.until && new Date(Date.now()+28800000).toISOString().slice(0,16)>=a.dataset.until)
-      a.textContent='看最新主组合 · 上次开盘计划与结果';
+      a.textContent='看最新主组合 · 早间计划回看';
   }
   fetch('portfolio.html',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(data=>{
     const page=new DOMParser().parseFromString(data,'text/html');
