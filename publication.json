@@ -944,16 +944,30 @@
       "identity": "正式版",
       "sha256": "d727cff702bef67e5c6052e1319e1a0551f2758513884257501b3ed402ca4a89",
       "page": "report-2026-12-22-close-d727cff702be.html"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "premarket",
+      "identity": "正式版",
+      "sha256": "d7ac1e8a197b03a7679b286f1afd0345c1ee73849cf11e1a7655b17bd49cedd4",
+      "page": "report-2026-12-23-premarket-d7ac1e8a197b.html"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "premarket",
+      "identity": "正式版",
+      "sha256": "c542b5a62e6dcfebe42841360e3d52aa819edc24397ff4e9a5130fcc3ddb011e",
+      "page": "report-2026-12-23-premarket-c542b5a62e6d.html"
     }
   ],
-  "poolDate": "2026-12-22",
+  "poolDate": "2026-12-23",
   "schema": "yansheng-publication-v2",
-  "release_id": "e36366d9f1220946170e2d91",
+  "release_id": "8a118b0901ba24ccbbbe5b65",
   "published_at": null,
-  "prepared_at": "2026-12-22T07:33:00.803066+00:00",
+  "prepared_at": "2026-12-22T22:52:22.071192+00:00",
   "bundle": {
-    "path": "release-e36366d9f1220946170e2d91.json",
-    "sha256": "20734172f187dcc814918ba6aeb176296690322cec47ee5cc2f631d578e06ec6"
+    "path": "release-8a118b0901ba24ccbbbe5b65.json",
+    "sha256": "11da68793a6a642351ec4eb0090acc718ee500bfe88b4655163994d98d6f9afd"
   },
   "companyDates": {
     "002080": "2026-12-01",
@@ -1089,14 +1103,14 @@
     "002865": "2026-12-01"
   },
   "latest": {
-    "premarket": "2026-12-22:premarket:e1ba98271035b82d6630b663ee04bd31a924be51afd3cebfdb4d17e9f00b271f",
+    "premarket": "2026-12-23:premarket:c542b5a62e6dcfebe42841360e3d52aa819edc24397ff4e9a5130fcc3ddb011e",
     "close": "2026-12-22:close:d727cff702bef67e5c6052e1319e1a0551f2758513884257501b3ed402ca4a89",
     "shortLeader": "2026-12-22:shortLeader:4d1e4c016a36",
     "signal": "2026-12-22:signal:fa3c01dddc3d314dce469700d2e46b45c1b8659c844df3fd03841555b3e205fe"
   },
   "currentReport": {
-    "date": "2026-12-22",
-    "session": "close"
+    "date": "2026-12-23",
+    "session": "premarket"
   },
   "shortLeader": {
     "date": "2026-12-22",
