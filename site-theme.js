@@ -218,28 +218,6 @@
     fetch('short-leader.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(doc=>{
       const date=article.dataset.date, list=doc?.watchlist;
       if(doc?.data_cutoff!==date||list?.date!==date||panel.dataset.leaderDay!==date||!Array.isArray(list.pool)||list.pool.length>40)return;
-      if(date>='2026-12-22'&&doc.version!=='first-break-v3')return;
-      if(doc.version==='first-break-v3'){
-        if(list.pool.length||!Array.isArray(list.auction)||list.auction.length>1||
-           Boolean(list.auction.length)!==(list.status==='reserved')||
-           doc.params?.version!==doc.version||!(doc.next_session>date))return;
-        const b=document.createElement('b');b.textContent='短线龙头';
-        const p=list.auction[0];
-        if(!p){
-          if(typeof list.reason!=='string'||list.reason.length>90||list.status==='reserved')return;
-          const holding=doc.account?.position;
-          let msg=list.reason;
-          if(holding&&typeof holding.name==='string'&&holding.name.length<=16)
-            msg=holding.name+'待退出。开盘跌停或停牌则顺延，卖出当天不开新仓。';
-          panel.replaceChildren(b,document.createTextNode('　'+msg));return;
-        }
-        if(!/^(?:00|60)\d{4}$/.test(p.code)||typeof p.name!=='string'||p.name.length>16||
-           !Number.isFinite(p.cap)||p.cap<=0||![.05,.10].includes(p.slot)||
-           !Number.isInteger(p.height)||p.height<3||doc.account?.position)return;
-        const name=document.createElement('b');name.textContent=p.name;
-        const terms=' '+p.height+' 板首断。下一交易日开盘低于 '+p.cap.toFixed(2)+' 元才模拟进入，最多 '+(p.slot*100).toFixed(0)+'%。等价或超价放弃。买入后下个可卖开盘退出。';
-        panel.replaceChildren(b,document.createTextNode('　'),name,document.createTextNode(terms));return;
-      }
       const sectors=new Set(), codes=new Set(), reps=[];
       const taken=new Set([...pool.querySelectorAll('.wave .pick .code')].map(el=>el.textContent.trim()));
       const details=document.createElement('details'), summary=document.createElement('summary');
