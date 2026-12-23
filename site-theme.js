@@ -217,7 +217,9 @@
     if(!panel || issue!=='close' || session!=='close' || !/^https?:$/.test(location.protocol))continue;
     fetch('short-leader.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(doc=>{
       const date=article.dataset.date, list=doc?.watchlist;
-      if(doc?.data_cutoff!==date||list?.date!==date||panel.dataset.leaderDay!==date||!Array.isArray(list.pool)||list.pool.length>40)return;
+      const mood=doc?.backtest?.version==='mood-v1';
+      if(date>='2026-12-23'&&!mood)return;
+      if(doc?.data_cutoff!==date||list?.date!==date||panel.dataset.leaderDay!==date||!Array.isArray(list.pool)||(!mood&&list.pool.length>40))return;
       const sectors=new Set(), codes=new Set(), reps=[];
       const taken=new Set([...pool.querySelectorAll('.wave .pick .code')].map(el=>el.textContent.trim()));
       const details=document.createElement('details'), summary=document.createElement('summary');
@@ -230,14 +232,14 @@
         const t=document.createElement('div');
         t.textContent=row.name+'　'+row.sector+' · '+row.kind;
         details.append(t);count++;
-        if(row.sealed && !sectors.has(row.sector) && reps.length<3){
+        if((mood||row.sealed) && !sectors.has(row.sector) && reps.length<3){
           reps.push(row.name+'（'+row.sector+'）');sectors.add(row.sector);
         }
       }
       const b=document.createElement('b');b.textContent='短线龙头';
-      panel.replaceChildren(b,document.createTextNode('　'+(reps.length?reps.join('、')+'。':'本批没有可单列的封板股。')));
+      panel.replaceChildren(b,document.createTextNode('　'+(reps.length?reps.join('、')+'。':(mood?(list.pool.length?'观察股已在上方列出。':'下个交易日没有新候选。'):'本批没有可单列的封板股。'))));
       if(count){
-        panel.append(document.createTextNode('只看率先触板的一只，下一根五分钟线开盘仍封板就放弃。模拟进入后，次日开盘退出。'));
+        panel.append(document.createTextNode(mood?'只观察开板后的首次回封，每月最多模拟买入一次。':'只看率先触板的一只，下一根五分钟线开盘仍封板就放弃。模拟进入后，次日开盘退出。'));
         details.className='ys-roster';summary.textContent='展开名单 · '+count+' 只';
         details.prepend(summary);panel.after(details);
       }
