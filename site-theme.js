@@ -220,6 +220,18 @@
       const mood=doc?.backtest?.version==='mood-v1';
       if(date>='2026-12-23'&&!mood)return;
       if(doc?.data_cutoff!==date||list?.date!==date||panel.dataset.leaderDay!==date||!Array.isArray(list.pool)||(!mood&&list.pool.length>40))return;
+      if(mood){
+        const next=list.next_day;
+        if(!/^\d{4}-\d\d-\d\d$/.test(next)||next<=date||!doc.account||!Array.isArray(doc.ledger))return;
+        const held=doc.account.position;
+        const spent=doc.ledger.some(x=>typeof x?.trade_date==='string'&&x.trade_date.slice(0,7)===next.slice(0,7));
+        if(held||spent){
+          const title=document.createElement('b');title.textContent='短线龙头';
+          const note=held?'持有'+held.name+'，下个交易日只跟踪退出条件。':'本月已买入一次，月内不再开仓。';
+          panel.replaceChildren(title,document.createTextNode('　'+note));
+          return;
+        }
+      }
       const sectors=new Set(), codes=new Set(), reps=[];
       const taken=new Set([...pool.querySelectorAll('.wave .pick .code')].map(el=>el.textContent.trim()));
       const details=document.createElement('details'), summary=document.createElement('summary');
