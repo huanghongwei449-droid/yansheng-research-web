@@ -1,7 +1,7 @@
 {
  "schema": "yansheng-short-leader-v1",
- "generated_at": "2026-12-23T22:14:26+08:00",
- "data_cutoff": "2026-12-23",
+ "generated_at": "2026-12-24T15:24:55+08:00",
+ "data_cutoff": "2026-12-24",
  "params": {
   "slot": 0.95,
   "cost": 0.004,
@@ -32,26 +32,30 @@
   "win_rate": null
  },
  "watchlist": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "for_session": "下一交易日",
-  "next_day": "2026-12-24",
+  "next_day": "2026-12-25",
   "sectors": [],
   "pool": [],
-  "generated_at": "2026-12-23T22:14:26+08:00"
+  "generated_at": "2026-12-24T15:24:55+08:00"
  },
  "signal": {
-  "date": "2026-12-23",
-  "mode": "initial",
+  "date": "2026-12-24",
+  "mode": "mood",
   "n_touch": 0,
   "candidates": [],
-  "chosen": null,
   "order_code": null,
-  "reason": "建立独立账户，下一交易日起逐日模拟"
+  "chosen": null,
+  "reason": "昨日没有符合条件的观察股"
  },
  "ledger": [],
  "curve": [
   {
    "date": "2026-12-23",
+   "nav": 1.0
+  },
+  {
+   "date": "2026-12-24",
    "nav": 1.0
   }
  ],
@@ -6876,7 +6880,7 @@
   ]
  },
  "forward_validation": {
-  "done": 0,
+  "done": 1,
   "need": 60,
   "closed": 0,
   "nav": 1.0,
@@ -6884,5 +6888,5 @@
   "started_at": "2026-12-24",
   "status": "recording"
  },
- "sha256": "d66dbef37b6366c8132cbf95ad0238fb342c5c32a4423d4d74b8419a9492669f"
+ "sha256": "11e98d1b8d7cd78a90701ba7737b3a04b882373fd42ed9aa3da00ce22f05d61a"
 }
