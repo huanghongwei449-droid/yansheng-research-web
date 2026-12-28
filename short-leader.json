@@ -1,7 +1,7 @@
 {
  "schema": "yansheng-short-leader-v1",
- "generated_at": "2026-12-25T15:40:20+08:00",
- "data_cutoff": "2026-12-25",
+ "generated_at": "2026-12-28T15:33:36+08:00",
+ "data_cutoff": "2026-12-28",
  "params": {
   "slot": 0.95,
   "cost": 0.004,
@@ -32,15 +32,15 @@
   "win_rate": null
  },
  "watchlist": {
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "for_session": "下一交易日",
-  "next_day": "2026-12-28",
+  "next_day": "2026-12-29",
   "sectors": [],
   "pool": [],
-  "generated_at": "2026-12-25T15:40:20+08:00"
+  "generated_at": "2026-12-28T15:33:36+08:00"
  },
  "signal": {
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "mode": "mood",
   "n_touch": 0,
   "candidates": [],
@@ -60,6 +60,10 @@
   },
   {
    "date": "2026-12-25",
+   "nav": 1.0
+  },
+  {
+   "date": "2026-12-28",
    "nav": 1.0
   }
  ],
@@ -6884,7 +6888,7 @@
   ]
  },
  "forward_validation": {
-  "done": 2,
+  "done": 3,
   "need": 60,
   "closed": 0,
   "nav": 1.0,
@@ -6892,5 +6896,5 @@
   "started_at": "2026-12-24",
   "status": "recording"
  },
- "sha256": "05b02d38d9f36579f7d7b5a26eef0edd1f6260eb05e67f1453245e5fa4517943"
+ "sha256": "8a040676b7dc07c8491df454af66a46551213c6a4cbdac933d61ecc9c7a171a6"
 }
