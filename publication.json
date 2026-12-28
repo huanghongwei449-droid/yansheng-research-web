@@ -1176,7 +1176,7 @@
     "premarket": "2026-12-28:premarket:02d010ad61113592100d27816f84de5e0df3a41ca4c0098e2c4d5c2c19ed35d9",
     "close": "2026-12-28:close:c0a7f0cb5c058011cccecbacf8d0516cf35b1c5c990255a9c40d968b0259bbfb",
     "shortLeader": "2026-12-25:shortLeader:05b02d38d9f3",
-    "signal": "2026-12-25:signal:433e9785dfbee9c85d50b44b21c833b013fbc544ac77e9df9cb3d19d2e1a06d4"
+    "signal": "2026-12-28:signal:1ea8e7428de2b685715793589f34aac2f207b445b9793d1aae3d09000a8b5a01"
   },
   "currentReport": {
     "date": "2026-12-28",
@@ -1191,10 +1191,10 @@
     "codes": []
   },
   "strategy": {
-    "date": "2026-12-25",
+    "date": "2026-12-28",
     "state": "flat",
     "page": "strategy.html",
-    "sha256": "433e9785dfbee9c85d50b44b21c833b013fbc544ac77e9df9cb3d19d2e1a06d4",
+    "sha256": "1ea8e7428de2b685715793589f34aac2f207b445b9793d1aae3d09000a8b5a01",
     "picks": 0,
     "blocked": 0
   }
