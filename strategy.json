@@ -1,20 +1,20 @@
 {
   "schema": "yansheng-strategy-page-v1",
-  "date": "2026-12-28",
-  "generated_at": "2026-12-28T15:19:40+08:00",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T15:18:42+08:00",
   "state": "flat",
   "page": "strategy.html",
-  "sha256": "1ea8e7428de2b685715793589f34aac2f207b445b9793d1aae3d09000a8b5a01",
+  "sha256": "cd8b093d956e07fa89fbca59d43b1a6eabfa3b66906eae10995b6cec22957125",
   "picks": 0,
   "blocked": 0,
   "market": {
-    "index": 4805.08,
-    "ma20": 4963.12,
-    "ma60": 5084.75,
-    "ma120": 5488.45,
-    "below_days": 116,
-    "dd_from_ma120": -0.1245,
-    "prev_below_days": 115
+    "index": 4825.99,
+    "ma20": 4952.44,
+    "ma60": 5071.02,
+    "ma120": 5475.75,
+    "below_days": 117,
+    "dd_from_ma120": -0.1187,
+    "prev_below_days": 116
   },
   "rule": {
     "heat_threshold": 0.5,
@@ -24,6 +24,6 @@
     "stop_floor": 0.92,
     "fill": "next_open"
   },
-  "source_signal": "strategy/out/2026-12-28.json",
+  "source_signal": "strategy/out/2026-12-29.json",
   "disclaimer": "研究记录，不构成投资建议"
 }
