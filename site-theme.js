@@ -338,3 +338,55 @@
     }).catch(()=>{});
   }
 })();
+
+
+// Reader revision for one signed issue. Keep the archive, condition locks and account panels intact.
+;(() => {
+  'use strict';
+  if (!/\/today\.html$/.test(location.pathname) || !window.crypto?.subtle) return;
+  const release = '5e63baff5c09c82b105e6467', asset = 'reading-2026-12-30-8de4bb70228e.html', expected = 'da78842f2a2b2439f6222a45423e556d2ea1878284de6f4d95a9c0854b5acbc4';
+  const labels = {"premarket": "两新补贴缩到新能源与家庭机器人，网安高标要带得动同伴", "close": "两新补贴落到电池链，权重护指数而中小盘普跌"};
+  const main = () => document.querySelector('.frame > main');
+  let previous = null, content;
+  function targets(root) {
+    if (!root || window.YANSHENG_HISTORICAL !== false || window.YANSHENG_RELEASE !== release) return null;
+    const found = Object.keys(labels).map(k => root.querySelector('article.doc#'+k+'[data-date="2026-12-30"] .rd-primary>.ys-copy'));
+    return found.every((el,i) => el && !el.dataset.readEdition &&
+      el.querySelector('.rd-title')?.textContent.trim() === Object.values(labels)[i]) ? found : null;
+  }
+  async function load() {
+    const response = await fetch(new URL(asset, location.href), {redirect:'error',credentials:'omit'});
+    if (!response.ok) throw Error('revision unavailable');
+    const bytes = await response.arrayBuffer();
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+    if (hash!==expected) throw Error('incomplete revision');
+    const doc = new DOMParser().parseFromString(new TextDecoder().decode(bytes),'text/html');
+    const copies = Object.keys(labels).map(k=>doc.querySelector('#'+k+' .rd-primary>.ys-copy[data-read-edition="8de4bb70228e"]'));
+    if(!copies.every(c=>c && c.querySelector('.prose') && !c.querySelector('script,form,object,iframe,.stock-pool'))) throw Error('revision not bound');
+    return copies;
+  }
+  async function apply() {
+    const root=main();
+    if(!root || root===previous || !targets(root)) return;
+    previous=root;
+    try {
+      const next=await (content || (content=load()));
+      const old=targets(root);
+      if(root!==main() || !old) return;
+      for(let i=0;i<old.length;i++) {
+        const copy=document.importNode(next[i],true);
+        const jump=old[i].querySelector('button.ys-pool-jump');
+        if(jump) copy.querySelector('.prose>p')?.after(jump);
+        old[i].replaceWith(copy);
+      }
+    } catch (_) {
+      // On a stale CDN edge, retain the fully usable signed article until a later check.
+      previous=null;content=null;
+    }
+  }
+  const frame=document.querySelector('.frame');
+  if(frame)new MutationObserver(apply).observe(frame,{childList:true});
+  apply();
+  window.addEventListener('pageshow',apply);
+  window.addEventListener('focus',apply);
+})();
