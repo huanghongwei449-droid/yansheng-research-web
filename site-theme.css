@@ -150,3 +150,18 @@ body:has(header.ys-main-nav) .theme-toc,body:has(header.ys-main-nav) .news .rd-l
  body header#reading.ys-main-nav nav a{font-size:13px!important;padding-inline:0!important;white-space:nowrap}
 }
 @media(max-width:360px){body header#reading.ys-main-nav nav{gap:10px!important}}
+
+/* A roster inside the existing observation column, never a second sidebar. */
+.rd.news .stock-pool .ys-leader{margin:16px 0;padding:0;border:0;background:none}
+.rd.news .stock-pool .ys-leader h3{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding:8px 10px;margin:0 0 9px;background:#eff4fb;color:#143e7b;font-size:16px;line-height:1.55;border-radius:5px}
+.rd.news .stock-pool .ys-leader h3 small{margin:0 0 0 auto;font-size:13px;font-weight:500;color:#466488}
+.rd.news .stock-pool .ys-leader h3 svg{display:none}
+.rd.news .stock-pool .ys-leader p{font-size:14px;line-height:1.7;color:#304b68;margin:7px 0}
+.rd.news .stock-pool .ys-leader-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;font-size:14px;padding:9px 1px;line-height:1.5;border-bottom:1px solid #e3ebf5;font-variant-numeric:tabular-nums}
+.rd.news .stock-pool .ys-leader-row b{font-size:15px;color:#142f54;overflow-wrap:anywhere}
+.rd.news .stock-pool .ys-leader-row small{font-weight:400;display:block;color:#536983;font-size:13px}
+.rd.news .stock-pool .ys-leader-row span:last-child{text-align:right}
+.rd.news .stock-pool .ys-leader-links{display:flex;flex-wrap:wrap;gap:3px 19px}
+.rd.news .stock-pool .ys-leader-links a{display:inline-block;color:#204eaa;font-size:14px;line-height:1.7;text-decoration:underline;text-decoration-color:#b5c8e4;text-underline-offset:4px;padding:3px 0 6px;font-weight:600}
+.rd.news .stock-pool .ys-leader-links a:hover{text-decoration-color:#204eaa}
+@media(max-width:370px){.rd.news .stock-pool .ys-leader-row{gap:5px;font-size:13px}.rd.news .stock-pool .ys-leader-row small{font-size:12px}}

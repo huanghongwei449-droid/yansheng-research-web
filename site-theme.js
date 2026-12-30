@@ -179,6 +179,55 @@
   };
   const watch=new MutationObserver(update);
   const issue=document.querySelector('aside[data-current-session]')?.dataset.currentSession;
+  // The close article and short-leader batch can arrive in either order.
+  // Never let the newest roster replace the other tab's dated observation.
+  function leaderCard(panel, day, phase, doc) {
+    const list=doc?.watchlist, next=list?.next_day;
+    const date=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x);
+    const name=x=>typeof x==='string'&&x.trim().length>0&&x.length<=16;
+    if(doc?.schema!=='yansheng-short-leader-v1'||doc?.backtest?.version!=='mood-v1'||
+       !date(list?.date)||!date(next)||next<=list.date||doc.data_cutoff!==list.date||
+       doc.signal?.date!==list.date||day!==(phase==='close'?list.date:next)||
+       doc.generated_at?.slice(0,10)!==list.date||!Array.isArray(list.pool)||
+       !doc.account||!('position' in doc.account)||!Array.isArray(doc.ledger)||
+       doc.ledger.some(t=>!date(t?.trade_date)||t.trade_date>list.date))return;
+    const held=doc.account.position, rows=list.pool;
+    if(held!==null&&!name(held?.name))return;
+    const spent=doc.ledger.some(t=>t.trade_date.slice(0,7)===next.slice(0,7));
+    const node=(tag,text='',cl='')=>{
+      const e=document.createElement(tag);e.textContent=text;if(cl)e.className=cl;return e;
+    };
+    const box=node('section','','play ys-leader');
+    box.dataset.ysDay=list.date;box.dataset.ysNext=next;
+    const head=node('h3','短线龙头');
+    head.append(node('small',next.slice(5)+' 观察 · '+rows.length+' 只'));box.append(head);
+    const seen=new Set();
+    for(const r of rows){
+      if(!r||!name(r.name)||r.date!==list.date||r.cycle!==true||typeof r.code!=='string'||
+          !/^(?:00|60)\d{4}$/.test(r.code)||seen.has(r.code)||!Number.isInteger(r.height)||
+          r.height<3||!Number.isFinite(r.close)||r.close<3||r.close>100)return;
+      seen.add(r.code);
+      const row=node('div','','ys-leader-row'),b=node('b',r.name);
+      b.append(node('small',r.code));
+      const px=node('span',(phase==='premarket'?'昨收 ':'收盘 ')+r.close.toFixed(2));
+      const ref=Math.floor((Math.round(r.close*100)*11+5)/10)/100;
+      px.append(node('small','参考涨停 '+ref.toFixed(2)));
+      row.append(b,node('span',r.height+' 板'),px);box.append(row);
+    }
+    if(held)box.append(node('p','持有'+held.name+'，只跟踪退出条件，卖出当天也不开新仓。'));
+    else if(spent)box.append(node('p','本月已模拟买入一次，月内不再开仓。'));
+    if(!rows.length)box.append(node('p','没有入选股，盘中不临时加票。'));
+    else{
+      box.append(node('p','参考涨停按收盘价上浮 10% 估算，以当日行情为准。'));
+      if(!held&&!spent)box.append(node('p','只看开板后最先回封的一只。五分钟线确认回封，再等满五分钟，后续成交价低于委托限价才模拟买入。'),node('p','仅空仓时参与，每月最多模拟买入一次。'));
+    }
+    const links=node('div','','ys-leader-links');
+    for(const [label,key] of [['查看筛选原因','for='+next],['看一次演练','read=guide']]){
+      const a=node('a',label);a.href='independent.html?session='+phase+'&'+key+'#leader';links.append(a);
+    }
+    box.append(links);
+    panel.replaceWith(box);
+  }
   for(const article of document.querySelectorAll('article.doc[data-date]')){
     watch.observe(article,{attributes:true,attributeFilter:['hidden']});
     const session=article.id, pool=article.querySelector('.rd-primary .stock-pool');
@@ -213,10 +262,24 @@
     }
     // Same-day close can precede the independently published leader file.
     // Render names in place only when the actual cutoff matches this article.
+    // Archived morning issue predates the richer static roster. Keep its own
+    // zero count and point to the latest dated plan, without relabelling it.
+    if(session==='premarket' && article.dataset.date==='2026-12-30' && !pool.querySelector('.ys-leader')){
+      const row=[...pool.querySelectorAll('.no-plan')].find(p=>p.textContent.trim().replace(/\s/g,'')==='短线龙头没有符合回封条件的观察股。');
+      if(row){
+        const old=document.createElement('section');old.className='play ys-leader';
+        old.innerHTML='<h3>短线龙头<small>12-30 观察 · 0 只</small></h3><p>没有入选股，盘中不临时加票。</p><div class="ys-leader-links"><a href="independent.html?session=premarket#leader">查看最新计划</a><a href="independent.html?session=premarket&amp;read=guide#leader">看一次演练</a></div>';
+        row.replaceWith(old);
+      }
+    }
     const panel=pool.querySelector('[data-leader-day]');
     if(!panel || issue!=='close' || session!=='close' || !/^https?:$/.test(location.protocol))continue;
     fetch('short-leader.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(doc=>{
       const date=article.dataset.date, list=doc?.watchlist;
+      if(date>='2026-12-30'){
+        if(panel.dataset.leaderDay===date)leaderCard(panel,date,session,doc);
+        return;
+      }
       const mood=doc?.backtest?.version==='mood-v1';
       if(date>='2026-12-23'&&!mood)return;
       if(doc?.data_cutoff!==date||list?.date!==date||panel.dataset.leaderDay!==date||!Array.isArray(list.pool)||(!mood&&list.pool.length>40))return;
