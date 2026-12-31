@@ -1,7 +1,7 @@
 {
  "schema": "yansheng-short-leader-v1",
- "generated_at": "2026-12-30T15:40:02+08:00",
- "data_cutoff": "2026-12-30",
+ "generated_at": "2026-12-31T15:40:03+08:00",
+ "data_cutoff": "2026-12-31",
  "params": {
   "slot": 0.95,
   "cost": 0.004,
@@ -32,15 +32,56 @@
   "win_rate": null
  },
  "watchlist": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "for_session": "下一交易日",
-  "next_day": "2026-12-31",
-  "sectors": [],
-  "pool": [],
-  "generated_at": "2026-12-30T15:40:02+08:00"
+  "next_day": "2027-01-04",
+  "sectors": [
+   "计算机"
+  ],
+  "pool": [
+   {
+    "date": "2026-12-31",
+    "code": "003029",
+    "name": "吉大正元",
+    "sector": "计算机",
+    "kind": "3连板",
+    "height": 3,
+    "rank": 1,
+    "amount": 933866139.0,
+    "mean20": 917171635.7405001,
+    "close": 31.42,
+    "return10": 0.4249433106575957,
+    "cycle": true,
+    "up_count": 60,
+    "down_count": 17,
+    "premium": 0.021563179762630412,
+    "peers": 6,
+    "continued": 2
+   },
+   {
+    "date": "2026-12-31",
+    "code": "002912",
+    "name": "中新赛克",
+    "sector": "计算机",
+    "kind": "3连板",
+    "height": 3,
+    "rank": 1,
+    "amount": 143879116.0,
+    "mean20": 200720593.475,
+    "close": 31.28,
+    "return10": 0.39767649687220774,
+    "cycle": true,
+    "up_count": 60,
+    "down_count": 17,
+    "premium": 0.023808233370052657,
+    "peers": 6,
+    "continued": 2
+   }
+  ],
+  "generated_at": "2026-12-31T15:40:03+08:00"
  },
  "signal": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "mode": "mood",
   "n_touch": 0,
   "candidates": [],
@@ -72,6 +113,10 @@
   },
   {
    "date": "2026-12-30",
+   "nav": 1.0
+  },
+  {
+   "date": "2026-12-31",
    "nav": 1.0
   }
  ],
@@ -6896,7 +6941,7 @@
   ]
  },
  "forward_validation": {
-  "done": 5,
+  "done": 6,
   "need": 60,
   "closed": 0,
   "nav": 1.0,
@@ -6904,5 +6949,5 @@
   "started_at": "2026-12-24",
   "status": "recording"
  },
- "sha256": "267b6fba358bb19edc761da78893e72d8b6a8d27589ce59d0c4492bf6009c853"
+ "sha256": "bef95148bf615026a9bfc9c2cef4b7d24ab37d1849aeb429bcf185ed2cb1d053"
 }

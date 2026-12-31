@@ -1217,7 +1217,7 @@
   "latest": {
     "premarket": "2026-12-31:premarket:0c9ed55cf771452e0f24fcc1155bda8f79c55a4bfcd6f5fbeaa7f54023de1601",
     "close": "2026-12-31:close:89bdbb87bfc3f93d45863e359b39f90fe98121c1d316c1615a600d74d6e69218",
-    "shortLeader": "2026-12-30:shortLeader:267b6fba358b",
+    "shortLeader": "2026-12-31:shortLeader:bef95148bf61",
     "signal": "2026-12-30:signal:e4a39159f8d800616e17c9f820ee26793c32fc1fa9528de2d3edc230801d1842"
   },
   "currentReport": {
@@ -1225,9 +1225,9 @@
     "session": "close"
   },
   "shortLeader": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "page": "short-leader.html",
-    "sha256": "267b6fba358bb19edc761da78893e72d8b6a8d27589ce59d0c4492bf6009c853",
+    "sha256": "bef95148bf615026a9bfc9c2cef4b7d24ab37d1849aeb429bcf185ed2cb1d053",
     "state": "flat",
     "nav": 1.0,
     "codes": []
